@@ -20,10 +20,18 @@
 </head>
 <body>
   <header class="intro">
-    <h1>College-town home sales</h1>
+    <h1><span class="accent-word">College-town</span> home sales</h1>
     <p>Answers to ten questions about 35,442 home sales around 11 university campuses in 18 cities. Every number on this page is computed from the data by <code>scripts/compute_site_numbers.py</code>.</p>
     <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
   </header>
+
+  <nav class="jump" aria-label="Jump to a section">
+    <a href="#q1">Questions</a>
+    <a href="#insights">Insights</a>
+    <a href="#explore">Explore</a>
+    <a href="#compare">Compare</a>
+    <a href="#methods">Data</a>
+  </nav>
 
   <main>
     <p id="status" class="status" role="status">Loading the numbers…</p>
