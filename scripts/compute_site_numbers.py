@@ -40,6 +40,8 @@ def load() -> pd.DataFrame:
     for col in ["list_date", "contract_date", "sale_date"]:
         df[col] = pd.to_datetime(df[col], format="%Y-%m-%d")
     df["valid_price"] = df["sale_price"].between(PRICE_MIN, PRICE_MAX)
+    # City means city and state together, e.g. "Champaign, IL".
+    df["city"] = df["city"] + ", " + df["state"]
     return df
 
 
@@ -80,9 +82,22 @@ def q2_mean_above_median_by_city(df: pd.DataFrame) -> dict:
         }
         for city, r in grouped.sort_values("gap_pct", ascending=False).iterrows()
     ]
+    # What drives the gap in the top city: the largest single sales.
+    top_city = grouped["gap_pct"].idxmax()
+    prices = df.loc[df["city"] == top_city, "sale_price"]
+    big = prices[prices >= 1_000_000]
+    drivers = {
+        "city": top_city,
+        "largest_sale": money(prices.max()),
+        "mean_without_largest_sale": money(prices.drop(prices.idxmax()).mean()),
+        "sales_at_or_above_1m": int(len(big)),
+        "share_of_sales_at_or_above_1m_pct": one_decimal(len(big) / len(prices) * 100),
+        "share_of_dollars_from_sales_at_or_above_1m_pct": one_decimal(big.sum() / prices.sum() * 100),
+    }
     return {
         "rule": "all rows, no price rule",
         "largest_gap_cities": sorted(grouped.index[grouped["gap_pct"] == top_value].tolist()),
+        "top_city_drivers": drivers,
         "rows": rows,
     }
 

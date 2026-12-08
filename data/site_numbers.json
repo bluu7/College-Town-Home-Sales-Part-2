@@ -10,96 +10,96 @@
   "Q1": {
     "rule": "valid price rows only",
     "highest_median_cities": [
-      "Davis"
+      "Davis, CA"
     ],
     "rows": [
       {
-        "city": "Davis",
+        "city": "Davis, CA",
         "median_price": 889000,
         "sales": 941
       },
       {
-        "city": "Pittsboro",
+        "city": "Pittsboro, NC",
         "median_price": 876986,
         "sales": 92
       },
       {
-        "city": "Chapel Hill",
+        "city": "Chapel Hill, NC",
         "median_price": 734000,
         "sales": 2705
       },
       {
-        "city": "Charlottesville",
+        "city": "Charlottesville, VA",
         "median_price": 613000,
         "sales": 2759
       },
       {
-        "city": "Middleton",
+        "city": "Middleton, WI",
         "median_price": 611000,
         "sales": 645
       },
       {
-        "city": "Carrboro",
+        "city": "Carrboro, NC",
         "median_price": 605000,
         "sales": 205
       },
       {
-        "city": "Ann Arbor",
+        "city": "Ann Arbor, MI",
         "median_price": 572000,
         "sales": 3007
       },
       {
-        "city": "Newberry",
+        "city": "Newberry, FL",
         "median_price": 439995,
         "sales": 152
       },
       {
-        "city": "State College",
+        "city": "State College, PA",
         "median_price": 430000,
         "sales": 1348
       },
       {
-        "city": "Madison",
+        "city": "Madison, WI",
         "median_price": 421000,
         "sales": 5061
       },
       {
-        "city": "Savoy",
+        "city": "Savoy, IL",
         "median_price": 402700,
         "sales": 247
       },
       {
-        "city": "West Lafayette",
+        "city": "West Lafayette, IN",
         "median_price": 379900,
         "sales": 1559
       },
       {
-        "city": "Athens",
+        "city": "Athens, GA",
         "median_price": 370000,
         "sales": 2805
       },
       {
-        "city": "Gainesville",
+        "city": "Gainesville, FL",
         "median_price": 350000,
         "sales": 5467
       },
       {
-        "city": "Iowa City",
+        "city": "Iowa City, IA",
         "median_price": 342000,
         "sales": 1909
       },
       {
-        "city": "Lafayette",
+        "city": "Lafayette, IN",
         "median_price": 260000,
         "sales": 3053
       },
       {
-        "city": "Champaign",
+        "city": "Champaign, IL",
         "median_price": 240000,
         "sales": 2285
       },
       {
-        "city": "Urbana",
+        "city": "Urbana, IL",
         "median_price": 229900,
         "sales": 1131
       }
@@ -108,130 +108,138 @@
   "Q2": {
     "rule": "all rows, no price rule",
     "largest_gap_cities": [
-      "Athens"
+      "Athens, GA"
     ],
+    "top_city_drivers": {
+      "city": "Athens, GA",
+      "largest_sale": 81510000,
+      "mean_without_largest_sale": 462575,
+      "sales_at_or_above_1m": 143,
+      "share_of_sales_at_or_above_1m_pct": 5.1,
+      "share_of_dollars_from_sales_at_or_above_1m_pct": 22.7
+    },
     "rows": [
       {
-        "city": "Athens",
+        "city": "Athens, GA",
         "mean_price": 491377,
         "median_price": 370000,
         "gap_pct": 32.8,
         "sales": 2814
       },
       {
-        "city": "Charlottesville",
+        "city": "Charlottesville, VA",
         "mean_price": 795161,
         "median_price": 615000,
         "gap_pct": 29.3,
         "sales": 2775
       },
       {
-        "city": "Middleton",
+        "city": "Middleton, WI",
         "mean_price": 709295,
         "median_price": 611000,
         "gap_pct": 16.1,
         "sales": 645
       },
       {
-        "city": "Champaign",
+        "city": "Champaign, IL",
         "mean_price": 277276,
         "median_price": 240000,
         "gap_pct": 15.5,
         "sales": 2286
       },
       {
-        "city": "Gainesville",
+        "city": "Gainesville, FL",
         "mean_price": 403359,
         "median_price": 350000,
         "gap_pct": 15.2,
         "sales": 5477
       },
       {
-        "city": "Ann Arbor",
+        "city": "Ann Arbor, MI",
         "mean_price": 656992,
         "median_price": 571000,
         "gap_pct": 15.1,
         "sales": 3021
       },
       {
-        "city": "Iowa City",
+        "city": "Iowa City, IA",
         "mean_price": 389734,
         "median_price": 342000,
         "gap_pct": 14.0,
         "sales": 1909
       },
       {
-        "city": "Chapel Hill",
+        "city": "Chapel Hill, NC",
         "mean_price": 837117,
         "median_price": 735000,
         "gap_pct": 13.9,
         "sales": 2716
       },
       {
-        "city": "Madison",
+        "city": "Madison, WI",
         "mean_price": 477144,
         "median_price": 421000,
         "gap_pct": 13.3,
         "sales": 5061
       },
       {
-        "city": "Newberry",
+        "city": "Newberry, FL",
         "mean_price": 497060,
         "median_price": 439995,
         "gap_pct": 13.0,
         "sales": 152
       },
       {
-        "city": "State College",
+        "city": "State College, PA",
         "mean_price": 473504,
         "median_price": 430000,
         "gap_pct": 10.1,
         "sales": 1351
       },
       {
-        "city": "Davis",
+        "city": "Davis, CA",
         "mean_price": 976896,
         "median_price": 889000,
         "gap_pct": 9.9,
         "sales": 941
       },
       {
-        "city": "West Lafayette",
+        "city": "West Lafayette, IN",
         "mean_price": 416652,
         "median_price": 379900,
         "gap_pct": 9.7,
         "sales": 1559
       },
       {
-        "city": "Pittsboro",
+        "city": "Pittsboro, NC",
         "mean_price": 954457,
         "median_price": 876986,
         "gap_pct": 8.8,
         "sales": 92
       },
       {
-        "city": "Lafayette",
+        "city": "Lafayette, IN",
         "mean_price": 282797,
         "median_price": 260000,
         "gap_pct": 8.8,
         "sales": 3057
       },
       {
-        "city": "Urbana",
+        "city": "Urbana, IL",
         "mean_price": 246549,
         "median_price": 229900,
         "gap_pct": 7.2,
         "sales": 1131
       },
       {
-        "city": "Savoy",
+        "city": "Savoy, IL",
         "mean_price": 420053,
         "median_price": 402700,
         "gap_pct": 4.3,
         "sales": 247
       },
       {
-        "city": "Carrboro",
+        "city": "Carrboro, NC",
         "mean_price": 612495,
         "median_price": 601250,
         "gap_pct": 1.9,
@@ -243,21 +251,21 @@
     "rule": "mean sale price, all rows vs valid-price rows; rank 1 = highest mean",
     "cities_that_change_rank": [
       {
-        "city": "Athens",
+        "city": "Athens, GA",
         "positions": 2
       },
       {
-        "city": "Madison",
+        "city": "Madison, WI",
         "positions": 1
       },
       {
-        "city": "State College",
+        "city": "State College, PA",
         "positions": 1
       }
     ],
     "rows": [
       {
-        "city": "Davis",
+        "city": "Davis, CA",
         "mean_all_rows": 976896,
         "rank_all_rows": 1,
         "mean_valid_price": 976896,
@@ -265,7 +273,7 @@
         "rank_change": 0
       },
       {
-        "city": "Pittsboro",
+        "city": "Pittsboro, NC",
         "mean_all_rows": 954457,
         "rank_all_rows": 2,
         "mean_valid_price": 954457,
@@ -273,7 +281,7 @@
         "rank_change": 0
       },
       {
-        "city": "Chapel Hill",
+        "city": "Chapel Hill, NC",
         "mean_all_rows": 837117,
         "rank_all_rows": 3,
         "mean_valid_price": 823824,
@@ -281,7 +289,7 @@
         "rank_change": 0
       },
       {
-        "city": "Charlottesville",
+        "city": "Charlottesville, VA",
         "mean_all_rows": 795161,
         "rank_all_rows": 4,
         "mean_valid_price": 759055,
@@ -289,7 +297,7 @@
         "rank_change": 0
       },
       {
-        "city": "Middleton",
+        "city": "Middleton, WI",
         "mean_all_rows": 709295,
         "rank_all_rows": 5,
         "mean_valid_price": 709295,
@@ -297,7 +305,7 @@
         "rank_change": 0
       },
       {
-        "city": "Ann Arbor",
+        "city": "Ann Arbor, MI",
         "mean_all_rows": 656992,
         "rank_all_rows": 6,
         "mean_valid_price": 653388,
@@ -305,7 +313,7 @@
         "rank_change": 0
       },
       {
-        "city": "Carrboro",
+        "city": "Carrboro, NC",
         "mean_all_rows": 612495,
         "rank_all_rows": 7,
         "mean_valid_price": 621410,
@@ -313,7 +321,7 @@
         "rank_change": 0
       },
       {
-        "city": "Newberry",
+        "city": "Newberry, FL",
         "mean_all_rows": 497060,
         "rank_all_rows": 8,
         "mean_valid_price": 497060,
@@ -321,7 +329,7 @@
         "rank_change": 0
       },
       {
-        "city": "Athens",
+        "city": "Athens, GA",
         "mean_all_rows": 491377,
         "rank_all_rows": 9,
         "mean_valid_price": 455639,
@@ -329,7 +337,7 @@
         "rank_change": -2
       },
       {
-        "city": "Madison",
+        "city": "Madison, WI",
         "mean_all_rows": 477144,
         "rank_all_rows": 10,
         "mean_valid_price": 477144,
@@ -337,7 +345,7 @@
         "rank_change": 1
       },
       {
-        "city": "State College",
+        "city": "State College, PA",
         "mean_all_rows": 473504,
         "rank_all_rows": 11,
         "mean_valid_price": 474550,
@@ -345,7 +353,7 @@
         "rank_change": 1
       },
       {
-        "city": "Savoy",
+        "city": "Savoy, IL",
         "mean_all_rows": 420053,
         "rank_all_rows": 12,
         "mean_valid_price": 420053,
@@ -353,7 +361,7 @@
         "rank_change": 0
       },
       {
-        "city": "West Lafayette",
+        "city": "West Lafayette, IN",
         "mean_all_rows": 416652,
         "rank_all_rows": 13,
         "mean_valid_price": 416652,
@@ -361,7 +369,7 @@
         "rank_change": 0
       },
       {
-        "city": "Gainesville",
+        "city": "Gainesville, FL",
         "mean_all_rows": 403359,
         "rank_all_rows": 14,
         "mean_valid_price": 394709,
@@ -369,7 +377,7 @@
         "rank_change": 0
       },
       {
-        "city": "Iowa City",
+        "city": "Iowa City, IA",
         "mean_all_rows": 389734,
         "rank_all_rows": 15,
         "mean_valid_price": 389734,
@@ -377,7 +385,7 @@
         "rank_change": 0
       },
       {
-        "city": "Lafayette",
+        "city": "Lafayette, IN",
         "mean_all_rows": 282797,
         "rank_all_rows": 16,
         "mean_valid_price": 283162,
@@ -385,7 +393,7 @@
         "rank_change": 0
       },
       {
-        "city": "Champaign",
+        "city": "Champaign, IL",
         "mean_all_rows": 277276,
         "rank_all_rows": 17,
         "mean_valid_price": 277394,
@@ -393,7 +401,7 @@
         "rank_change": 0
       },
       {
-        "city": "Urbana",
+        "city": "Urbana, IL",
         "mean_all_rows": 246549,
         "rank_all_rows": 18,
         "mean_valid_price": 246549,

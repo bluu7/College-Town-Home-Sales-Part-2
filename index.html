@@ -1,31 +1,82 @@
 <!DOCTYPE html>
-<!-- A placeholder from the Home Sales template. Replace this file with your site's first page. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Under construction</title>
-  <!-- An empty icon, so the browser doesn't log an error looking for favicon.ico -->
+  <title>College-town home sales</title>
   <link rel="icon" href="data:,">
-  <style>
-    :root { color-scheme: light dark; }
-    body {
-      max-width: 40rem;
-      margin: 0 auto;
-      padding: 3rem 1rem;
-      font-family: system-ui, sans-serif;
-      line-height: 1.5;
-    }
-    footer { margin-top: 3rem; font-size: 0.875rem; opacity: 0.75; }
-  </style>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/vendor/chart.umd.js"></script>
+  <script src="js/site.js" defer></script>
 </head>
 <body>
+  <header class="intro">
+    <h1>College-town home sales</h1>
+    <p>Answers to ten questions about 35,442 home sales around 11 university campuses in 18 cities. Every number on this page is computed from the data by <code>scripts/compute_site_numbers.py</code>.</p>
+  </header>
+
   <main>
-    <h1>This site is under construction</h1>
-    <p>It will show findings from the College-town home sales dataset.</p>
+    <p id="status" class="status" role="status">Loading the numbers…</p>
+
+    <section class="question" id="q1" aria-labelledby="q1-title">
+      <h2 id="q1-title">Q1. Which city has the highest median sale price?</h2>
+      <p class="rule" data-rule="Q1"></p>
+      <p class="answer" data-answer="Q1"></p>
+      <div class="chart" data-rows="18">
+        <canvas id="q1-chart" role="img" aria-label="Bar chart of the median sale price in every city, highest first."></canvas>
+      </div>
+    </section>
+
+    <section class="question" id="q2" aria-labelledby="q2-title">
+      <h2 id="q2-title">Q2. Which city's mean sale price is furthest above its median?</h2>
+      <p class="rule" data-rule="Q2"></p>
+      <p class="answer" data-answer="Q2"></p>
+      <div class="chart" data-rows="18">
+        <canvas id="q2-chart" role="img" aria-label="Scatter plot of the mean against the median sale price for every city. Points above the dashed line have a mean above their median."></canvas>
+      </div>
+      <div class="table-wrap" id="q2-table"></div>
+    </section>
+
+    <section class="question" id="q3" aria-labelledby="q3-title">
+      <h2 id="q3-title">Q3. Which cities change rank when sales outside the price range are removed?</h2>
+      <p class="rule" data-rule="Q3"></p>
+      <p class="answer" data-answer="Q3"></p>
+      <div class="chart" data-rows="18">
+        <canvas id="q3-chart" role="img" aria-label="Slope chart of each city's rank by mean sale price, with all rows and with valid prices only. Cities that change rank are highlighted."></canvas>
+      </div>
+      <div class="table-wrap" id="q3-table"></div>
+    </section>
+
+    <section class="question" id="q4" aria-labelledby="q4-title">
+      <h2 id="q4-title">Q4. How did the median sale price change from 2024 to 2025, by campus area?</h2>
+      <p class="rule" data-rule="Q4"></p>
+      <p class="answer" data-answer="Q4"></p>
+      <div class="chart" data-rows="11">
+        <canvas id="q4-chart" role="img" aria-label="Bar chart of the percent change in median sale price from 2024 to 2025 for each campus area."></canvas>
+      </div>
+    </section>
+
+    <section class="question" id="q5" aria-labelledby="q5-title">
+      <h2 id="q5-title">Q5. Which campus area has the slowest and the fastest median days on market?</h2>
+      <p class="rule" data-rule="Q5"></p>
+      <p class="answer" data-answer="Q5"></p>
+      <div class="chart" data-rows="11">
+        <canvas id="q5-chart" role="img" aria-label="Bar chart of the median days on market for each campus area."></canvas>
+      </div>
+    </section>
+
+    <section class="question" id="q6" aria-labelledby="q6-title">
+      <h2 id="q6-title">Q6. Which campus area has the highest and lowest property tax burden?</h2>
+      <p class="rule" data-rule="Q6"></p>
+      <p class="answer" data-answer="Q6"></p>
+      <div class="chart" data-rows="11">
+        <canvas id="q6-chart" role="img" aria-label="Bar chart of annual property tax as a percent of sale price for each campus area."></canvas>
+      </div>
+    </section>
   </main>
+
   <footer>
-    <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026.</p>
+    <p>Data: College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026. Chart drawing by Chart.js (MIT licence), in <code>js/vendor/</code>.</p>
   </footer>
 </body>
 </html>
