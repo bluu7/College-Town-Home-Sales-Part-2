@@ -236,6 +236,28 @@ def methods_counts(df: pd.DataFrame) -> dict:
     }
 
 
+def map_places(df: pd.DataFrame) -> dict:
+    # Each city's point is the median latitude and longitude of its rows.
+    # Sales and median price use valid-price rows only, as in Q1.
+    valid = df[df["valid_price"]]
+    prices = valid.groupby("city")["sale_price"].agg(["median", "count"])
+    places = df.groupby("city")[["latitude", "longitude"]].median()
+    rows = [
+        {
+            "city": city,
+            "latitude": round(float(places.loc[city, "latitude"]), 4),
+            "longitude": round(float(places.loc[city, "longitude"]), 4),
+            "median_price": money(prices.loc[city, "median"]),
+            "sales": int(prices.loc[city, "count"]),
+        }
+        for city in sorted(prices.index)
+    ]
+    return {
+        "rule": "location is the median latitude and longitude of all rows in the city; sales and median price use valid-price rows",
+        "rows": rows,
+    }
+
+
 def main() -> None:
     df = load()
     result = {
@@ -250,6 +272,7 @@ def main() -> None:
         "Q4": q4_campus_price_change(df),
         "Q5": q5_median_days_on_market(df),
         "Q6": q6_tax_share_by_campus(df),
+        "Map": map_places(df),
     }
     OUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)}")

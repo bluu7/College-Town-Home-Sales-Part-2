@@ -174,6 +174,34 @@ code {
   opacity: 0.6;
 }
 
+.map-wrap {
+  margin-top: 1rem;
+}
+
+.explore-map {
+  height: 360px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.map-status {
+  margin: 0.5rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .key-numbers {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
@@ -428,6 +456,10 @@ th[aria-sort="descending"] .sort-button {
 
   .phone-only {
     display: block;
+  }
+
+  .explore-map {
+    height: 280px;
   }
 
   .sort-button {

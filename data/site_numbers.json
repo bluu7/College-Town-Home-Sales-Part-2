@@ -633,5 +633,136 @@
         "sales_used": 4405
       }
     ]
+  },
+  "Map": {
+    "rule": "location is the median latitude and longitude of all rows in the city; sales and median price use valid-price rows",
+    "rows": [
+      {
+        "city": "Ann Arbor, MI",
+        "latitude": 42.2739,
+        "longitude": -83.7554,
+        "median_price": 572000,
+        "sales": 3007
+      },
+      {
+        "city": "Athens, GA",
+        "latitude": 33.9399,
+        "longitude": -83.3997,
+        "median_price": 370000,
+        "sales": 2805
+      },
+      {
+        "city": "Carrboro, NC",
+        "latitude": 35.916,
+        "longitude": -79.0814,
+        "median_price": 605000,
+        "sales": 205
+      },
+      {
+        "city": "Champaign, IL",
+        "latitude": 40.1058,
+        "longitude": -88.2742,
+        "median_price": 240000,
+        "sales": 2285
+      },
+      {
+        "city": "Chapel Hill, NC",
+        "latitude": 35.9055,
+        "longitude": -79.0615,
+        "median_price": 734000,
+        "sales": 2705
+      },
+      {
+        "city": "Charlottesville, VA",
+        "latitude": 38.0521,
+        "longitude": -78.4787,
+        "median_price": 613000,
+        "sales": 2759
+      },
+      {
+        "city": "Davis, CA",
+        "latitude": 38.556,
+        "longitude": -121.7355,
+        "median_price": 889000,
+        "sales": 941
+      },
+      {
+        "city": "Gainesville, FL",
+        "latitude": 29.6605,
+        "longitude": -82.3911,
+        "median_price": 350000,
+        "sales": 5467
+      },
+      {
+        "city": "Iowa City, IA",
+        "latitude": 41.6532,
+        "longitude": -91.5161,
+        "median_price": 342000,
+        "sales": 1909
+      },
+      {
+        "city": "Lafayette, IN",
+        "latitude": 40.4,
+        "longitude": -86.8683,
+        "median_price": 260000,
+        "sales": 3053
+      },
+      {
+        "city": "Madison, WI",
+        "latitude": 43.0753,
+        "longitude": -89.3758,
+        "median_price": 421000,
+        "sales": 5061
+      },
+      {
+        "city": "Middleton, WI",
+        "latitude": 43.1071,
+        "longitude": -89.5013,
+        "median_price": 611000,
+        "sales": 645
+      },
+      {
+        "city": "Newberry, FL",
+        "latitude": 29.666,
+        "longitude": -82.4855,
+        "median_price": 439995,
+        "sales": 152
+      },
+      {
+        "city": "Pittsboro, NC",
+        "latitude": 35.7976,
+        "longitude": -79.0911,
+        "median_price": 876986,
+        "sales": 92
+      },
+      {
+        "city": "Savoy, IL",
+        "latitude": 40.0571,
+        "longitude": -88.2504,
+        "median_price": 402700,
+        "sales": 247
+      },
+      {
+        "city": "State College, PA",
+        "latitude": 40.7948,
+        "longitude": -77.87,
+        "median_price": 430000,
+        "sales": 1348
+      },
+      {
+        "city": "Urbana, IL",
+        "latitude": 40.1024,
+        "longitude": -88.1925,
+        "median_price": 229900,
+        "sales": 1131
+      },
+      {
+        "city": "West Lafayette, IN",
+        "latitude": 40.4656,
+        "longitude": -86.9224,
+        "median_price": 379900,
+        "sales": 1559
+      }
+    ]
   }
 }

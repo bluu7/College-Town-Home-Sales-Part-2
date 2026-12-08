@@ -6,7 +6,9 @@
   <title>College-town home sales</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="js/vendor/leaflet/leaflet.css">
   <script src="js/vendor/chart.umd.js"></script>
+  <script src="js/vendor/leaflet/leaflet.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/data.js" defer></script>
   <script src="js/share.js" defer></script>
@@ -14,6 +16,7 @@
   <script src="js/q7-q10.js" defer></script>
   <script src="js/explore.js" defer></script>
   <script src="js/compare.js" defer></script>
+  <script src="js/map.js" defer></script>
 </head>
 <body>
   <header class="intro">
@@ -185,6 +188,11 @@
         </select></label>
       </div>
       <p class="answer" id="ex-summary" aria-live="polite">Loading the sales data…</p>
+      <div class="map-wrap">
+        <div id="ex-map" class="explore-map" role="region" aria-label="Map of the 18 cities and towns. Select a dot to filter this section to that city. The City list above does the same thing from the keyboard."></div>
+        <p class="hint" id="ex-map-legend">Dot size shows the number of sales. Shade shows the median sale price.</p>
+        <p class="map-status"><span id="ex-map-status" aria-live="polite"></span> <button type="button" id="ex-map-all" class="link-button">Show all places</button></p>
+      </div>
       <div class="key-numbers">
         <div class="stat">
           <span class="stat-label">Sales</span>
