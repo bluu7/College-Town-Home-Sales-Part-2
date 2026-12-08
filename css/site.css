@@ -559,6 +559,16 @@ th[aria-sort="descending"] .sort-button {
     display: none;
   }
 
+  /* The P1 table drops its sales column on phones; the share column still shows the blanks. */
+  #p1-table th:nth-child(2), #p1-table td:nth-child(2) {
+    display: none;
+  }
+
+  #p1-table th, #p1-table td {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+
   /* The Explore results keep city, sales and median price on phones. */
   #ex-table th:nth-child(4), #ex-table td:nth-child(4),
   #ex-table th:nth-child(5), #ex-table td:nth-child(5) {
