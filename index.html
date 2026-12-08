@@ -12,6 +12,7 @@
   <script src="js/site.js" defer></script>
   <script src="js/q7-q10.js" defer></script>
   <script src="js/explore.js" defer></script>
+  <script src="js/compare.js" defer></script>
 </head>
 <body>
   <header class="intro">
@@ -206,6 +207,24 @@
       <h3 class="table-title">Results by city</h3>
       <p class="hint">Select a column heading to sort the table. Select it again to reverse the order.</p>
       <div class="table-wrap" id="ex-table"></div>
+    </section>
+
+    <section class="question" id="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">Compare two places side by side</h2>
+      <p class="rule">Rule: every valid-price sale (from $10,000 to $5,000,000) in each place. Medians are used. The comparison does not use the Explore filters.</p>
+      <div class="controls">
+        <label>Compare <select id="cmp-type" disabled>
+          <option value="campus">Campus areas</option>
+          <option value="city">Cities</option>
+        </select></label>
+        <label>First place <select id="cmp-a" disabled></select></label>
+        <label>Second place <select id="cmp-b" disabled></select></label>
+      </div>
+      <p class="answer" id="cmp-summary" aria-live="polite">Loading the sales data…</p>
+      <div class="chart" data-rows="2">
+        <canvas id="cmp-chart" role="img" aria-label="Bar chart comparing the median sale price of the two chosen places."></canvas>
+      </div>
+      <div class="table-wrap" id="cmp-table"></div>
     </section>
 
     <section class="question" id="methods" aria-labelledby="methods-title">

@@ -376,7 +376,7 @@
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        layout: { padding: { left: 190, right: 190 } },
+        layout: { padding: { left: 8, right: 8 } },
         interaction: { mode: "nearest", intersect: true },
         plugins: {
           legend: { display: false },
@@ -397,6 +397,9 @@
             grid: { color: COLORS.grid }
           },
           x: {
+            // Inset the two points, so the city names have room between
+            // the rank axis and the lines.
+            offset: true,
             grid: { display: false },
             ticks: { color: COLORS.ink, font: { weight: "600" } }
           }
