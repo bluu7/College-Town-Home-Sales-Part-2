@@ -38,6 +38,16 @@ https://your-username.github.io/your-repo-name/
 
 _Replace this line. Say which rows you left out and why, and how each figure on the site is defined. "Five things that will bite you" in the description sheet lists the problems to cover._
 
+### Rebuilding the numbers
+
+`scripts/compute_site_numbers.py` computes the answers to questions Q1 to Q6 from `data/college_town_home_sales.csv` and writes them to `data/site_numbers.json`. To rebuild the file, run this from the repository root (it needs pandas):
+
+```bash
+python3 scripts/compute_site_numbers.py
+```
+
+Running it again gives the same file.
+
 ## Tools we used
 
 _Replace this line with your AI coding agent or agents, and any libraries and other tools you used._
