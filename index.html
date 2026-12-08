@@ -154,6 +154,12 @@
       <h4 class="table-title">The five cities with the most missing list dates, and the three with the fewest</h4>
       <div class="table-wrap" id="p1-table"></div>
       <p class="hint">What we did: days on market is worked out only for sales with both a list date and a contract date. A missing list date is left out of every median, never counted as zero. Q5 follows the same rule.</p>
+
+      <h3 id="p2">P2. Working with a coding agent</h3>
+      <p class="answer">I would do the analysis in a notebook and use an agent to build the site. In pandas, each question is a cell I write and rerun, so I can see every step. The agent turned the same answers into a site where each control writes its settings into the page address, so a shared link opens the same view. The Explore section was the biggest step: the filters, sortable table, living-area sliders and city map came together in a few rounds.</p>
+      <p class="answer">The agent still made mistakes I had to catch, and most were visual. On the Q3 slope chart, the city labels overlapped the rank axis, which I saw in a screenshot. On a phone, the Q3 and Explore tables were squeezed until words broke across lines, and it took several rounds to make them fit without sideways scrolling. A notebook never shows a chart on a phone, so I would have missed both problems there.</p>
+      <p class="answer">The numbers were the part I trusted least until I compared them. Every figure on the site was checked against pandas. The Q8 tie text listed only the first tied city's sales count, which was wrong.</p>
+      <p class="answer">I prefer the notebook for the analysis, where I want to check each step, and the agent for turning the results into a site I can share.</p>
     </section>
 
     <section class="question" id="explore" aria-labelledby="explore-title">
