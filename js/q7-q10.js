@@ -4,13 +4,8 @@
 (function () {
   "use strict";
 
-  var COLORS = {
-    accent: "#0f6e8c",
-    neutral: "#aab4c0",
-    grid: "#e3e6eb",
-    muted: "#5b6474",
-    ink: "#1d2433"
-  };
+  // Chart colours come from the light or dark theme (see js/theme.js).
+  var COLORS = window.Theme.colors;
 
   var DAY_MS = 86400000;
   var MONTHS = ["January", "February", "March", "April", "May", "June",
@@ -452,5 +447,17 @@
   ["Q7", "Q8", "Q9", "Q10"].forEach(function (key) {
     setText('[data-answer="' + key + '"]', "Loading the sales data…");
   });
-  window.SalesData.ready.then(start).catch(fail);
+  var ready = false;
+  window.Theme.onChange(function () {
+    if (!ready) return;
+    answerQ7();
+    answerQ8();
+    answerQ9();
+    answerQ10();
+  });
+
+  window.SalesData.ready.then(function (data) {
+    start(data);
+    ready = true;
+  }).catch(fail);
 })();

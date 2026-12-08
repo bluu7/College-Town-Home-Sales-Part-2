@@ -7,6 +7,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/site.css">
   <script src="js/vendor/chart.umd.js"></script>
+  <script src="js/theme.js"></script>
   <script src="js/data.js" defer></script>
   <script src="js/share.js" defer></script>
   <script src="js/site.js" defer></script>
@@ -18,6 +19,7 @@
   <header class="intro">
     <h1>College-town home sales</h1>
     <p>Answers to ten questions about 35,442 home sales around 11 university campuses in 18 cities. Every number on this page is computed from the data by <code>scripts/compute_site_numbers.py</code>.</p>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">Dark mode</button>
   </header>
 
   <main>
@@ -39,6 +41,7 @@
       <div class="chart" data-rows="18">
         <canvas id="q2-chart" role="img" aria-label="Scatter plot of the mean against the median sale price for every city. Points above the dashed line have a mean above their median."></canvas>
       </div>
+      <p class="hint phone-only">On a phone, the median and sales columns are left out of this table. The gap column still shows how far each mean is above its median.</p>
       <div class="table-wrap" id="q2-table"></div>
     </section>
 
@@ -49,6 +52,7 @@
       <div class="chart" data-rows="18">
         <canvas id="q3-chart" role="img" aria-label="Slope chart of each city's rank by mean sale price, with all rows and with valid prices only. Cities that change rank are highlighted."></canvas>
       </div>
+      <p class="hint phone-only">On a phone, the city names are left off the lines. The table below lists every city and its change in rank.</p>
       <div class="table-wrap" id="q3-table"></div>
     </section>
 
@@ -206,6 +210,7 @@
 
       <h3 class="table-title">Results by city</h3>
       <p class="hint">Select a column heading to sort the table. Select it again to reverse the order.</p>
+      <p class="hint phone-only">On a phone, the living-area and days-on-market columns are left out of this table. Select a heading to sort by the columns that show.</p>
       <div class="table-wrap" id="ex-table"></div>
     </section>
 

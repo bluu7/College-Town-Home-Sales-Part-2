@@ -1,4 +1,5 @@
 /* Site styles. Colours are defined once here and used everywhere. */
+/* Colours for light mode. Dark mode below replaces them, step by step. */
 :root {
   color-scheme: light;
   --ink: #1d2433;
@@ -7,10 +8,50 @@
   --surface: #ffffff;
   --page: #f6f7f9;
   --accent: #0f6e8c;
-  --neutral: #aab4c0;
   --warm: #b8562f;
   --grid: #e3e6eb;
+  --chart-accent: #0f6e8c;
+  --chart-neutral: #aab4c0;
+  --chart-warm: #b8562f;
+  --chart-grid: #e3e6eb;
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e8ebf0;
+  --muted: #a7b0bd;
+  --rule: #2c3440;
+  --surface: #171c24;
+  --page: #0f131a;
+  --accent: #4fb8d6;
+  --warm: #e07a52;
+  --grid: #2c3440;
+  --chart-accent: #4fb8d6;
+  --chart-neutral: #5a6575;
+  --chart-warm: #e07a52;
+  --chart-grid: #2c3440;
+}
+
+.theme-toggle {
+  margin-top: 1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 * { box-sizing: border-box; }
@@ -217,6 +258,10 @@ code {
   color: var(--muted);
 }
 
+.phone-only {
+  display: none;
+}
+
 .table-title {
   margin: 1.5rem 0 0.25rem;
   font-size: 1.05rem;
@@ -295,6 +340,100 @@ th[aria-sort="descending"] .sort-button {
 #methods h3 {
   font-size: 1.05rem;
   margin: 1.25rem 0 0.4rem;
+}
+
+/* Phones: everything fits the screen width. Tables wrap their text
+   rather than scrolling sideways, and controls stack. */
+@media (max-width: 640px) {
+  header.intro,
+  main,
+  footer {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+
+  header.intro h1 {
+    font-size: 1.75rem;
+  }
+
+  .question {
+    padding: 1rem 0.9rem 0.9rem;
+    margin: 1rem 0;
+  }
+
+  .question h2 {
+    font-size: 1.1rem;
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .controls label,
+  .controls input,
+  .controls select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .range-inputs input {
+    width: 100%;
+  }
+
+  .range-inputs label {
+    flex: 1 1 8rem;
+  }
+
+  .key-numbers {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stat-value {
+    font-size: 1.3rem;
+  }
+
+  table {
+    font-size: 0.75rem;
+    table-layout: auto;
+  }
+
+  th, td {
+    padding: 0.35rem 0.3rem;
+    overflow-wrap: normal;
+  }
+
+  /* Numbers stay on one line; names and headings wrap between words. */
+  td.num {
+    white-space: nowrap;
+  }
+
+  /* The Q3 table keeps the ranks and the change; the means are on desktop. */
+  #q3-table th:nth-child(3), #q3-table td:nth-child(3),
+  #q3-table th:nth-child(5), #q3-table td:nth-child(5) {
+    display: none;
+  }
+
+  /* Q2 drops the median and sales columns on phones; the gap column still shows the difference. */
+  #q2-table th:nth-child(3), #q2-table td:nth-child(3),
+  #q2-table th:nth-child(5), #q2-table td:nth-child(5) {
+    display: none;
+  }
+
+  /* The Explore results keep city, sales and median price on phones. */
+  #ex-table th:nth-child(4), #ex-table td:nth-child(4),
+  #ex-table th:nth-child(5), #ex-table td:nth-child(5) {
+    display: none;
+  }
+
+  .phone-only {
+    display: block;
+  }
+
+  .sort-button {
+    white-space: normal;
+    text-align: left;
+  }
 }
 
 .table-wrap {

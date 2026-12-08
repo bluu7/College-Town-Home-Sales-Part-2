@@ -4,7 +4,8 @@
 (function () {
   "use strict";
 
-  var COLORS = { accent: "#0f6e8c", neutral: "#aab4c0", muted: "#5b6474", ink: "#1d2433", grid: "#e3e6eb" };
+  // Chart colours come from the light or dark theme (see js/theme.js).
+  var COLORS = window.Theme.colors;
 
   var DEFAULT_PLACES = {
     campus: ["Purdue University", "University of Illinois Urbana-Champaign"],
@@ -218,6 +219,7 @@
     document.getElementById("cmp-a").addEventListener("change", update);
     document.getElementById("cmp-b").addEventListener("change", update);
     setEnabled(true);
+    window.Theme.onChange(update);
     update();
   }
 

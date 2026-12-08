@@ -3,14 +3,16 @@
 (function () {
   "use strict";
 
-  var COLORS = {
-    accent: "#0f6e8c",
-    neutral: "#aab4c0",
-    warm: "#b8562f",
-    grid: "#e3e6eb",
-    muted: "#5b6474",
-    ink: "#1d2433"
-  };
+  // Chart colours come from the light or dark theme (see js/theme.js).
+  var COLORS = window.Theme.colors;
+  var charts = {};
+
+  // Replaces any chart already on this canvas, so a redraw never stacks two.
+  function drawChart(canvasId, config) {
+    if (charts[canvasId]) charts[canvasId].destroy();
+    charts[canvasId] = new Chart(document.getElementById(canvasId), config);
+    return charts[canvasId];
+  }
 
   // ---- formatting ---------------------------------------------------------
 
@@ -69,6 +71,7 @@
   // ---- tables -------------------------------------------------------------
 
   function buildTable(container, headers, rows, numericColumns) {
+    container.innerHTML = "";
     var table = document.createElement("table");
     var head = document.createElement("thead");
     var headRow = document.createElement("tr");
@@ -187,7 +190,7 @@
   }
 
   function horizontalBars(canvasId, labels, values, colors, tooltipText, axisTitle, axisFormat) {
-    return new Chart(document.getElementById(canvasId), {
+    return drawChart(canvasId, {
       type: "bar",
       data: {
         labels: labels,
@@ -265,7 +268,7 @@
       }
     };
 
-    new Chart(document.getElementById("q2-chart"), {
+    drawChart("q2-chart", {
       type: "scatter",
       data: {
         datasets: [
@@ -350,6 +353,8 @@
     var endLabels = {
       id: "endLabels",
       afterDatasetsDraw: function (chart) {
+        // On a phone there is no room beside the lines; the table lists the cities.
+        if (window.innerWidth < 640) return;
         var ctx = chart.ctx;
         ctx.save();
         ctx.font = "600 12px " + Chart.defaults.font.family;
@@ -370,7 +375,7 @@
 
     setHeight("q3-chart", rows.length);
     document.getElementById("q3-chart").parentNode.style.height = "520px";
-    new Chart(document.getElementById("q3-chart"), {
+    drawChart("q3-chart", {
       type: "line",
       data: { labels: names, datasets: datasets },
       options: {
@@ -483,7 +488,11 @@
 
   // ---- start --------------------------------------------------------------
 
+  // The last loaded data, so the charts can be drawn again when the theme changes.
+  var lastData = null;
+
   function render(d) {
+    lastData = d;
     Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
     Chart.defaults.color = COLORS.muted;
 
@@ -520,6 +529,10 @@
     status.textContent = "The numbers could not be loaded from data/site_numbers.json (" +
       error.message + "). Reload the page to try again.";
   }
+
+  window.Theme.onChange(function () {
+    if (lastData) render(lastData);
+  });
 
   fetch("data/site_numbers.json")
     .then(function (response) {
