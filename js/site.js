@@ -486,6 +486,57 @@
     );
   }
 
+  // ---- P1: days on market needs both dates ---------------------------------
+
+  function daysOne(n) {
+    return n.toFixed(1) + (n.toFixed(1) === "1.0" ? " day" : " days");
+  }
+
+  function answerP1Overview(p) {
+    var share = percent(100 * p.no_list_date_sales / p.total_rows);
+    return "Of " + count(p.total_rows) + " sales, " + count(p.no_list_date_sales) + " (" + share +
+      ") have no list date, so they have no days on market. The other " + count(p.both_dates_sales) +
+      " have both dates, and their median is " + daysOne(p.median_days) + ". " +
+      count(p.over_one_year_sales) + " of them took more than a year to go under contract.";
+  }
+
+  function answerP1Effect(p) {
+    var worst = p.rows[0];
+    return worst.city + ": " + count(worst.no_list_date_sales) + " of its " + count(worst.sales) +
+      " sales (" + percent(worst.no_list_date_share_pct) + ") have no list date. Its median from the listed homes is " +
+      daysOne(worst.median_days_listed) + ". If the blanks were counted as zero, the median would drop to " +
+      daysOne(worst.median_days_if_blank_as_zero) + ", which would wrongly suggest homes there sell almost at once.";
+  }
+
+  function drawP1(p) {
+    var rows = p.rows;
+    setHeight("p1-chart", rows.length);
+    horizontalBars(
+      "p1-chart",
+      rows.map(function (r) { return r.city; }),
+      rows.map(function (r) { return r.no_list_date_share_pct; }),
+      rows.map(function (r, i) { return i < 5 ? COLORS.accent : COLORS.neutral; }),
+      function (i) {
+        var r = rows[i];
+        return r.city + ": " + percent(r.no_list_date_share_pct) + " of sales with no list date (" +
+          count(r.no_list_date_sales) + " of " + count(r.sales) + ")";
+      },
+      "Share of the city's sales with no list date",
+      function (v) { return v.toFixed(0) + "%"; }
+    );
+
+    var picked = rows.slice(0, 5).concat(rows.slice(-3));
+    buildTable(
+      document.getElementById("p1-table"),
+      ["City", "Sales", "No list date", "Median days (listed homes)", "Median if blanks were zero"],
+      picked.map(function (r) {
+        return [r.city, count(r.sales), percent(r.no_list_date_share_pct), daysOne(r.median_days_listed),
+          daysOne(r.median_days_if_blank_as_zero)];
+      }),
+      [1, 2, 3, 4]
+    );
+  }
+
   // ---- start --------------------------------------------------------------
 
   // The last loaded data, so the charts can be drawn again when the theme changes.
@@ -514,6 +565,11 @@
     drawQ4(d.Q4);
     drawQ5(d.Q5);
     drawQ6(d.Q6);
+
+    setText('[data-rule="P1"]', "Rule: " + d.P1.rule + ".");
+    setText('[data-p1="overview"]', answerP1Overview(d.P1));
+    setText('[data-p1="effect"]', answerP1Effect(d.P1));
+    drawP1(d.P1);
 
     // Counts in the Data and methods section come from the same file.
     document.querySelectorAll("[data-count]").forEach(function (el) {

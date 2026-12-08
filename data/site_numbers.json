@@ -764,5 +764,159 @@
         "sales": 1559
       }
     ]
+  },
+  "P1": {
+    "rule": "days on market is contract date minus list date, only where both dates are present; blanks are left out, never counted as zero",
+    "total_rows": 35442,
+    "no_list_date_sales": 6180,
+    "both_dates_sales": 28042,
+    "median_days": 11.0,
+    "over_one_year_sales": 67,
+    "rows": [
+      {
+        "city": "Pittsboro, NC",
+        "sales": 92,
+        "no_list_date_sales": 35,
+        "no_list_date_share_pct": 38.0,
+        "median_days_listed": 38.0,
+        "median_days_if_blank_as_zero": 4.0
+      },
+      {
+        "city": "State College, PA",
+        "sales": 1351,
+        "no_list_date_sales": 430,
+        "no_list_date_share_pct": 31.8,
+        "median_days_listed": 8.0,
+        "median_days_if_blank_as_zero": 4.0
+      },
+      {
+        "city": "Carrboro, NC",
+        "sales": 208,
+        "no_list_date_sales": 58,
+        "no_list_date_share_pct": 27.9,
+        "median_days_listed": 7.0,
+        "median_days_if_blank_as_zero": 4.0
+      },
+      {
+        "city": "Charlottesville, VA",
+        "sales": 2775,
+        "no_list_date_sales": 704,
+        "no_list_date_share_pct": 25.4,
+        "median_days_listed": 7.0,
+        "median_days_if_blank_as_zero": 5.0
+      },
+      {
+        "city": "Urbana, IL",
+        "sales": 1131,
+        "no_list_date_sales": 249,
+        "no_list_date_share_pct": 22.0,
+        "median_days_listed": 8.0,
+        "median_days_if_blank_as_zero": 5.0
+      },
+      {
+        "city": "Champaign, IL",
+        "sales": 2286,
+        "no_list_date_sales": 484,
+        "no_list_date_share_pct": 21.2,
+        "median_days_listed": 7.0,
+        "median_days_if_blank_as_zero": 4.0
+      },
+      {
+        "city": "Madison, WI",
+        "sales": 5061,
+        "no_list_date_sales": 979,
+        "no_list_date_share_pct": 19.3,
+        "median_days_listed": 7.0,
+        "median_days_if_blank_as_zero": 6.0
+      },
+      {
+        "city": "Gainesville, FL",
+        "sales": 5477,
+        "no_list_date_sales": 1032,
+        "no_list_date_share_pct": 18.8,
+        "median_days_listed": 25.0,
+        "median_days_if_blank_as_zero": 13.0
+      },
+      {
+        "city": "Chapel Hill, NC",
+        "sales": 2716,
+        "no_list_date_sales": 496,
+        "no_list_date_share_pct": 18.3,
+        "median_days_listed": 10.0,
+        "median_days_if_blank_as_zero": 6.0
+      },
+      {
+        "city": "Ann Arbor, MI",
+        "sales": 3021,
+        "no_list_date_sales": 516,
+        "no_list_date_share_pct": 17.1,
+        "median_days_listed": 7.0,
+        "median_days_if_blank_as_zero": 5.0
+      },
+      {
+        "city": "Athens, GA",
+        "sales": 2814,
+        "no_list_date_sales": 454,
+        "no_list_date_share_pct": 16.1,
+        "median_days_listed": 27.0,
+        "median_days_if_blank_as_zero": 16.0
+      },
+      {
+        "city": "Davis, CA",
+        "sales": 941,
+        "no_list_date_sales": 144,
+        "no_list_date_share_pct": 15.3,
+        "median_days_listed": 11.0,
+        "median_days_if_blank_as_zero": 8.0
+      },
+      {
+        "city": "Savoy, IL",
+        "sales": 247,
+        "no_list_date_sales": 33,
+        "no_list_date_share_pct": 13.4,
+        "median_days_listed": 10.5,
+        "median_days_if_blank_as_zero": 7.0
+      },
+      {
+        "city": "Middleton, WI",
+        "sales": 645,
+        "no_list_date_sales": 84,
+        "no_list_date_share_pct": 13.0,
+        "median_days_listed": 8.0,
+        "median_days_if_blank_as_zero": 7.0
+      },
+      {
+        "city": "Newberry, FL",
+        "sales": 152,
+        "no_list_date_sales": 16,
+        "no_list_date_share_pct": 10.5,
+        "median_days_listed": 87.0,
+        "median_days_if_blank_as_zero": 68.5
+      },
+      {
+        "city": "Iowa City, IA",
+        "sales": 1909,
+        "no_list_date_sales": 180,
+        "no_list_date_share_pct": 9.4,
+        "median_days_listed": 23.5,
+        "median_days_if_blank_as_zero": 3.0
+      },
+      {
+        "city": "West Lafayette, IN",
+        "sales": 1559,
+        "no_list_date_sales": 133,
+        "no_list_date_share_pct": 8.5,
+        "median_days_listed": 11.0,
+        "median_days_if_blank_as_zero": 6.0
+      },
+      {
+        "city": "Lafayette, IN",
+        "sales": 3057,
+        "no_list_date_sales": 153,
+        "no_list_date_share_pct": 5.0,
+        "median_days_listed": 9.0,
+        "median_days_if_blank_as_zero": 5.0
+      }
+    ]
   }
 }

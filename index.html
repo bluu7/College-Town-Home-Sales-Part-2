@@ -141,6 +141,21 @@
       </div>
     </section>
 
+    <section class="question insights" id="insights" aria-labelledby="insights-title">
+      <h2 id="insights-title">Insights</h2>
+
+      <h3 id="p1">P1. Days on market needs both dates, and a blank is not zero</h3>
+      <p class="rule" data-rule="P1"></p>
+      <p class="answer" data-p1="overview"></p>
+      <p class="answer" data-p1="effect"></p>
+      <div class="chart" data-rows="18">
+        <canvas id="p1-chart" role="img" aria-label="Bar chart of the share of each city's sales that have no list date, from highest to lowest. The five highest are highlighted."></canvas>
+      </div>
+      <h4 class="table-title">The five cities with the most missing list dates, and the three with the fewest</h4>
+      <div class="table-wrap" id="p1-table"></div>
+      <p class="hint">What we did: days on market is worked out only for sales with both a list date and a contract date. A missing list date is left out of every median, never counted as zero. Q5 follows the same rule.</p>
+    </section>
+
     <section class="question" id="explore" aria-labelledby="explore-title">
       <h2 id="explore-title">Explore the sales</h2>
       <p class="rule">Rule: these filters change the numbers in this section only. Q1 to Q6 always use all rows, and Q7 to Q10 have their own settings. Sales outside $10,000 to $5,000,000 are never counted, and the price boxes can only narrow that range. Your settings are kept in the page address, so you can copy the address to share this view.</p>

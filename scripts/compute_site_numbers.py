@@ -258,6 +258,35 @@ def map_places(df: pd.DataFrame) -> dict:
     }
 
 
+def p1_days_on_market_blanks(df: pd.DataFrame) -> dict:
+    # Warning 1 in docs/data_description_sheet.md: days on market needs both dates,
+    # and a blank is not zero. Days come from days_on_market(), which needs both dates.
+    days = days_on_market(df)
+    no_list = df["list_date"].isna()
+    rows = []
+    for city, group in df.groupby("city"):
+        idx = group.index
+        city_days = days.loc[idx]
+        rows.append({
+            "city": city,
+            "sales": int(len(idx)),
+            "no_list_date_sales": int(no_list.loc[idx].sum()),
+            "no_list_date_share_pct": one_decimal(100 * no_list.loc[idx].mean()),
+            "median_days_listed": one_decimal(city_days.median()),
+            "median_days_if_blank_as_zero": one_decimal(city_days.fillna(0).median()),
+        })
+    rows.sort(key=lambda r: (-r["no_list_date_share_pct"], r["city"]))
+    return {
+        "rule": "days on market is contract date minus list date, only where both dates are present; blanks are left out, never counted as zero",
+        "total_rows": int(len(df)),
+        "no_list_date_sales": int(no_list.sum()),
+        "both_dates_sales": int(days.notna().sum()),
+        "median_days": one_decimal(days.median()),
+        "over_one_year_sales": int((days > 365).sum()),
+        "rows": rows,
+    }
+
+
 def main() -> None:
     df = load()
     result = {
@@ -273,6 +302,7 @@ def main() -> None:
         "Q5": q5_median_days_on_market(df),
         "Q6": q6_tax_share_by_campus(df),
         "Map": map_places(df),
+        "P1": p1_days_on_market_blanks(df),
     }
     OUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)}")
