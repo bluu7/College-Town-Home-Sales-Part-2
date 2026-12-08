@@ -287,6 +287,32 @@ def p1_days_on_market_blanks(df: pd.DataFrame) -> dict:
     }
 
 
+def p1_campus_effect(df: pd.DataFrame) -> dict:
+    # How the blank-date rule changes the Q5 answer: the same valid-price sales,
+    # once with blanks left out (as Q5 does) and once with blanks counted as zero.
+    valid = df[df["valid_price"]]
+    days = days_on_market(valid)
+    listed = days.groupby(valid["university"]).median()
+    as_zero = days.fillna(0).groupby(valid["university"]).median()
+
+    def names_at(series, value):
+        return sorted(series[series == value].index.tolist())
+
+    fast_listed, slow_listed = listed.min(), listed.max()
+    fast_zero, slow_zero = as_zero.min(), as_zero.max()
+    return {
+        "rule": "valid-price sales; campus medians of days on market, with blanks left out (as Q5) and with blanks counted as zero",
+        "fastest_listed": names_at(listed, fast_listed),
+        "fastest_listed_days": one_decimal(fast_listed),
+        "slowest_listed": names_at(listed, slow_listed),
+        "slowest_listed_days": one_decimal(slow_listed),
+        "fastest_if_zero": names_at(as_zero, fast_zero),
+        "fastest_if_zero_days": one_decimal(fast_zero),
+        "slowest_if_zero": names_at(as_zero, slow_zero),
+        "slowest_if_zero_days": one_decimal(slow_zero),
+    }
+
+
 def main() -> None:
     df = load()
     result = {
@@ -303,6 +329,7 @@ def main() -> None:
         "Q6": q6_tax_share_by_campus(df),
         "Map": map_places(df),
         "P1": p1_days_on_market_blanks(df),
+        "P1_campus": p1_campus_effect(df),
     }
     OUT.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)}")

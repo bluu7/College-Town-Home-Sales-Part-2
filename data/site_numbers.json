@@ -918,5 +918,27 @@
         "median_days_if_blank_as_zero": 5.0
       }
     ]
+  },
+  "P1_campus": {
+    "rule": "valid-price sales; campus medians of days on market, with blanks left out (as Q5) and with blanks counted as zero",
+    "fastest_listed": [
+      "University of Illinois Urbana-Champaign",
+      "University of Michigan",
+      "University of Virginia",
+      "University of Wisconsin-Madison"
+    ],
+    "fastest_listed_days": 7.0,
+    "slowest_listed": [
+      "University of Georgia"
+    ],
+    "slowest_listed_days": 27.0,
+    "fastest_if_zero": [
+      "The University of Iowa"
+    ],
+    "fastest_if_zero_days": 3.0,
+    "slowest_if_zero": [
+      "University of Georgia"
+    ],
+    "slowest_if_zero_days": 17.0
   }
 }

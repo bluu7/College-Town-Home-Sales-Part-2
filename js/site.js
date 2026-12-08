@@ -518,6 +518,27 @@
       daysOne(worst.median_days_if_blank_as_zero) + ", which would wrongly suggest homes there sell almost at once.";
   }
 
+  // "A, B and C" for a list of names.
+  function listNames(names) {
+    if (names.length === 1) return names[0];
+    return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  }
+
+  function answerP1Campus(c) {
+    var same = listNames(c.fastest_if_zero) === listNames(c.fastest_listed);
+    var fastestText = c.fastest_listed.length === 1
+      ? c.fastest_listed[0] + ", at " + daysOne(c.fastest_listed_days)
+      : "a tie between " + listNames(c.fastest_listed) + ", all at " + daysOne(c.fastest_listed_days);
+    var slowestSame = listNames(c.slowest_if_zero) === listNames(c.slowest_listed);
+    var slowestText = slowestSame
+      ? "The slowest stays " + listNames(c.slowest_listed) + ", though its median would fall from " +
+        daysOne(c.slowest_listed_days) + " to " + daysOne(c.slowest_if_zero_days) + "."
+      : "The slowest would change to " + listNames(c.slowest_if_zero) + ".";
+    return "Counting blanks as zero would change the Q5 answer for the fastest campus area. It would be " +
+      listNames(c.fastest_if_zero) + ", at " + daysOne(c.fastest_if_zero_days) + ", instead of " +
+      fastestText + ". " + slowestText + (same ? "" : "");
+  }
+
   function drawP1(p) {
     var rows = p.rows;
     setHeight("p1-chart", rows.length);
@@ -580,6 +601,7 @@
     setText('[data-rule="P1"]', "Rule: " + d.P1.rule + ".");
     setText('[data-p1="overview"]', answerP1Overview(d.P1));
     setText('[data-p1="effect"]', answerP1Effect(d.P1));
+    setText('[data-p1="campus"]', answerP1Campus(d.P1_campus));
     drawP1(d.P1);
 
     // Counts in the Data and methods section come from the same file.

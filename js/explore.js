@@ -14,6 +14,8 @@
 
   var sort = { key: "sales", direction: "descending" };
   var lastRows = [];
+  var COLORS = window.Theme.colors;
+  var exploreChart = null;
 
   // ---- formatting and statistics -----------------------------------------
 
@@ -254,7 +256,64 @@
     window.Share.write(pairs);
   }
 
+  // Bar chart of the cities in the results. The city chosen on the map or in the
+  // City list is highlighted; with no city chosen, every bar is the accent colour.
+  function drawExploreChart(rows) {
+    var box = document.getElementById("ex-chart-box");
+    if (exploreChart) { exploreChart.destroy(); exploreChart = null; }
+    if (!rows.length) { box.style.display = "none"; return; }
+    box.style.display = "";
+    var sorted = rows.slice().sort(function (a, b) { return b.medianPrice - a.medianPrice; });
+    var chosen = document.getElementById("ex-city").value;
+    box.style.height = Math.max(260, sorted.length * (window.innerWidth < 640 ? 42 : 28) + 90) + "px";
+    exploreChart = new Chart(document.getElementById("ex-chart"), {
+      type: "bar",
+      data: {
+        labels: sorted.map(function (r) { return window.ChartText.wrap(r.city, 18); }),
+        datasets: [{
+          data: sorted.map(function (r) { return r.medianPrice; }),
+          backgroundColor: sorted.map(function (r) {
+            return !chosen || r.city === chosen ? COLORS.accent : COLORS.neutral;
+          }),
+          borderRadius: 3,
+          maxBarThickness: 22
+        }]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: function () { return ""; },
+              label: function (ctx) {
+                var r = sorted[ctx.dataIndex];
+                return r.city + ": median " + money(r.medianPrice) + " from " + count(r.sales) + " sales";
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            title: { display: true, text: "Median sale price (valid prices only)", color: COLORS.muted },
+            ticks: { callback: function (v) { return money(v); } },
+            grid: { color: COLORS.grid }
+          },
+          y: {
+            title: { display: true, text: "City", color: COLORS.muted },
+            grid: { display: false },
+            ticks: { autoSkip: false, color: COLORS.ink }
+          }
+        }
+      }
+    });
+  }
+
   function clearNumbers() {
+    if (exploreChart) { exploreChart.destroy(); exploreChart = null; }
+    document.getElementById("ex-chart-box").style.display = "none";
     ["ex-sales", "ex-price", "ex-days", "ex-miles"].forEach(function (id) { setText(id, "–"); });
     ["ex-sales-note", "ex-price-note", "ex-days-note", "ex-miles-note"].forEach(function (id) { setText(id, ""); });
     lastRows = [];
@@ -305,6 +364,7 @@
 
     lastRows = cityRows(rows);
     renderTable(lastRows);
+    drawExploreChart(lastRows);
   }
 
   // ---- setup -------------------------------------------------------------
@@ -361,6 +421,7 @@
     });
 
     setFiltersEnabled(true);
+    window.Theme.onChange(function () { drawExploreChart(lastRows); });
     update();
   }
 
