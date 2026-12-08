@@ -55,3 +55,27 @@ Each entry records what I asked the agent (in my own words, as I typed them), wh
 - **Asked:** "yes please" (approval of the plan for the README and agent log). I answered the agent's three questions: the site is for prospective students, families, and people choosing where to rent or buy; I worked alone, with the agent's help; and I caught the Q8 error myself.
 - **Agent produced:** a README with the site's purpose, the live link, the data notes, and the tools used, and this agent log.
 - **Checked or changed:** the README's data notes come from the site's own "Data and methods" section and the data description sheet, and the numbers match the script's output.
+
+## 2026-12-08: Checking the phone view and fixing the Insights table
+
+- **Asked:** "check the phone view", then "check and fix it if needed", then "okay commit and push".
+- **Agent produced:** a check of every section at 375 pixels, which found that the P1 table in Insights was about 64 pixels too wide. The first fix hid its sales column, which left the table 9 pixels too wide. The agent then tightened the cell padding on phones, and the table fitted.
+- **Checked or changed:** the agent measured the table again after each change. Mistake: when I sent a phone screenshot with no words, the agent first looked at an older reference image instead of the new upload, and asked me to send it again.
+
+## 2026-12-08: Pre-submission check
+
+- **Asked:** "look good! Can you double check everything so make sure i have everything ready and correct before submitting", then "please check all the fixes".
+- **Agent produced:** a check of the work against the assignment's requirements. It confirmed the repository is public, the About link is set, the dataset files are unchanged, and no template text is left. It also found that the P1 answer was 85 words, below the 150 to 300 range, and that it did not say how the blank-date rule changed the results.
+- **Checked or changed:** I approved the P1 change. The agent calculated the Q5 comparison from the data rather than typing the numbers, and it counted the words on the page: 189 words.
+
+## 2026-12-08: Explore chart and P1 update
+
+- **Asked:** "please do all the updates and commit and push when you're done".
+- **Agent produced:** the campus comparison in the data script, the new P1 paragraph, and a bar chart of median sale price by city in Explore. The chart follows every filter and highlights the city chosen on the map.
+- **Checked or changed:** the agent tested the chart in light and dark mode and on a phone, and reran the map test. Mistake: the first publish of this commit failed on GitHub's side, with no uploaded files found. The agent started a fresh publish from the main branch, and it succeeded.
+
+## 2026-12-08: Living-area sliders
+
+- **Asked:** "fix this because when it's minimum it should be all the way at the end and vice versa." I sent a screenshot of the two sliders.
+- **Agent produced:** a test that the sliders and number boxes stay in sync, then a change to the slider styling so a blank minimum sits at the left end and a blank maximum at the right end.
+- **Checked or changed:** mistake: the agent's first change, widening the slider, did not move the thumbs to the ends. A 2x screenshot showed that, and the agent switched to a fixed-size thumb. A second screenshot then showed the two sliders touching, which the agent fixed with a gap and by removing the border.
