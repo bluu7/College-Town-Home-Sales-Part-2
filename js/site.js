@@ -186,14 +186,16 @@
 
   function setHeight(canvasId, rowCount) {
     var box = document.getElementById(canvasId).parentNode;
-    box.style.height = Math.max(260, rowCount * 28 + 90) + "px";
+    // Phones get more room per row, so two-line labels do not touch.
+    var perRow = window.innerWidth < 640 ? 42 : 28;
+    box.style.height = Math.max(260, rowCount * perRow + 90) + "px";
   }
 
-  function horizontalBars(canvasId, labels, values, colors, tooltipText, axisTitle, axisFormat) {
+  function horizontalBars(canvasId, labels, values, colors, tooltipText, axisTitle, axisFormat, categoryTitle) {
     return drawChart(canvasId, {
       type: "bar",
       data: {
-        labels: labels,
+        labels: labels.map(function (text) { return window.ChartText.wrap(text, 18); }),
         datasets: [{
           data: values,
           backgroundColor: colors,
@@ -209,6 +211,8 @@
           legend: { display: false },
           tooltip: {
             callbacks: {
+              // The label already names the place, so the tooltip has no title line.
+              title: function () { return ""; },
               label: function (ctx) { return tooltipText(ctx.dataIndex); }
             }
           }
@@ -220,6 +224,7 @@
             grid: { color: COLORS.grid }
           },
           y: {
+            title: { display: !!categoryTitle, text: categoryTitle || "", color: COLORS.muted },
             grid: { display: false },
             ticks: { autoSkip: false, color: COLORS.ink }
           }
@@ -241,7 +246,8 @@
         return r.city + ": median " + money(r.median_price) + " from " + count(r.sales) + " sales";
       },
       "Median sale price (valid prices only)",
-      money
+      money,
+      "City"
     );
   }
 
@@ -405,6 +411,7 @@
             // Inset the two points, so the city names have room between
             // the rank axis and the lines.
             offset: true,
+            title: { display: true, text: "City", color: COLORS.muted },
             grid: { display: false },
             ticks: { color: COLORS.ink, font: { weight: "600" } }
           }
@@ -446,7 +453,8 @@
           ", 2025 " + money(r.median_2025) + ")";
       },
       "Change in median sale price, 2024 to 2025",
-      function (v) { return signedPercent(v); }
+      function (v) { return signedPercent(v); },
+      "Campus area"
     );
   }
 
@@ -464,7 +472,8 @@
         return r.campus + ": median " + days(r.median_days) + " from " + count(r.sales) + " sales";
       },
       "Median days from listing to contract",
-      function (v) { return count(v); }
+      function (v) { return count(v); },
+      "Campus area"
     );
   }
 
@@ -482,7 +491,8 @@
         return r.campus + ": " + percent(r.tax_share_pct) + " of sale price (" + count(r.sales_used) + " sales used)";
       },
       "Annual property tax as a percent of total sale price",
-      function (v) { return v.toFixed(1) + "%"; }
+      function (v) { return v.toFixed(1) + "%"; },
+      "Campus area"
     );
   }
 
@@ -522,7 +532,8 @@
           count(r.no_list_date_sales) + " of " + count(r.sales) + ")";
       },
       "Share of the city's sales with no list date",
-      function (v) { return v.toFixed(0) + "%"; }
+      function (v) { return v.toFixed(0) + "%"; },
+      "City"
     );
 
     var picked = rows.slice(0, 5).concat(rows.slice(-3));

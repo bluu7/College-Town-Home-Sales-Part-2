@@ -65,7 +65,10 @@
     charts[canvasId] = new Chart(document.getElementById(canvasId), config);
   }
 
-  function barConfig(labels, values, colors, tooltip, axisTitle, axisFormat, horizontal) {
+  function barConfig(labels, values, colors, tooltip, axisTitle, axisFormat, horizontal, xTitle) {
+    if (horizontal) {
+      labels = labels.map(function (text) { return window.ChartText.wrap(text, 18); });
+    }
     return {
       type: "bar",
       data: {
@@ -78,18 +81,18 @@
         maintainAspectRatio: false,
         plugins: {
           legend: { display: false },
-          tooltip: { callbacks: { label: function (ctx) { return tooltip(ctx.dataIndex); } } }
+          tooltip: { callbacks: { title: function () { return ""; }, label: function (ctx) { return tooltip(ctx.dataIndex); } } }
         },
         scales: {
           x: {
-            title: { display: horizontal, text: horizontal ? axisTitle : "", color: COLORS.muted },
+            title: { display: true, text: horizontal ? axisTitle : (xTitle || ""), color: COLORS.muted },
             ticks: { autoSkip: false, color: COLORS.ink, callback: function (v) {
               return horizontal ? axisFormat(v) : this.getLabelForValue(v);
             } },
             grid: { color: horizontal ? COLORS.grid : "transparent", display: horizontal }
           },
           y: {
-            title: { display: !horizontal, text: horizontal ? "" : axisTitle, color: COLORS.muted },
+            title: { display: true, text: horizontal ? "City" : axisTitle, color: COLORS.muted },
             ticks: { autoSkip: false, color: COLORS.ink, callback: function (v) {
               return horizontal ? this.getLabelForValue(v) : axisFormat(v);
             } },
@@ -293,9 +296,10 @@
       counts,
       counts.map(function (c) { return c === top ? COLORS.accent : COLORS.neutral; }),
       function (i) { return MONTHS[i] + ": " + count(counts[i]) + " sales"; },
-      "Sales recorded (sale date month)",
+      "Sales recorded",
       function (v) { return count(v); },
-      false
+      false,
+      "Month of sale"
     ));
     buildTable("q9-table", ["Month", "Sales"],
       MONTHS.map(function (m, i) { return [m, count(counts[i])]; }));
@@ -346,9 +350,10 @@
       bins,
       bins.map(function (_, i) { return i === medianBin ? COLORS.accent : COLORS.neutral; }),
       function (i) { return labels[i] + " miles: " + count(bins[i]) + " sales"; },
-      "Miles to campus (straight line)",
+      "Sales",
       function (v) { return count(v); },
-      false
+      false,
+      "Miles to campus (straight line, one-mile bands)"
     ));
   }
 

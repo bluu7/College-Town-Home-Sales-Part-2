@@ -8,7 +8,7 @@
   var mode = "light";
   var applied = false;
   var listeners = [];
-  var colors = { accent: "", neutral: "", warm: "", grid: "", muted: "", ink: "" };
+  var colors = { accent: "", neutral: "", warm: "", grid: "", muted: "", ink: "", surface: "", rule: "" };
 
   function stored() {
     try { return localStorage.getItem(KEY); } catch (e) { return null; }
@@ -27,6 +27,8 @@
     colors.grid = value("--chart-grid");
     colors.muted = value("--muted");
     colors.ink = value("--ink");
+    colors.surface = value("--surface");
+    colors.rule = value("--rule");
   }
 
   function setButton() {
@@ -46,6 +48,13 @@
       Chart.defaults.color = colors.muted;
       Chart.defaults.borderColor = colors.grid;
       Chart.defaults.font.size = window.innerWidth < 640 ? 11 : 12;
+      Chart.defaults.plugins.tooltip.backgroundColor = colors.surface;
+      Chart.defaults.plugins.tooltip.titleColor = colors.ink;
+      Chart.defaults.plugins.tooltip.bodyColor = colors.ink;
+      Chart.defaults.plugins.tooltip.borderColor = colors.rule;
+      Chart.defaults.plugins.tooltip.borderWidth = 1;
+      Chart.defaults.plugins.tooltip.cornerRadius = 8;
+      Chart.defaults.plugins.tooltip.padding = 10;
     }
     setButton();
     if (changed) listeners.forEach(function (fn) { fn(); });
@@ -71,5 +80,20 @@
     colors: colors,
     mode: function () { return mode; },
     onChange: function (fn) { listeners.push(fn); }
+  };
+
+  // Long names on a narrow screen are split over two or three lines, so the
+  // category labels on the bar charts are not cut off at the left edge.
+  window.ChartText = {
+    wrap: function (text, maxChars) {
+      if (window.innerWidth >= 640 || text.length <= maxChars) return text;
+      var words = text.split(" "), lines = [], line = "";
+      words.forEach(function (word) {
+        if (line && (line + " " + word).length > maxChars) { lines.push(line); line = word; }
+        else { line = line ? line + " " + word : word; }
+      });
+      if (line) lines.push(line);
+      return lines;
+    }
   };
 })();

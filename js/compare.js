@@ -139,7 +139,11 @@
             ticks: { callback: function (v) { return money(v); } },
             grid: { color: COLORS.grid }
           },
-          y: { grid: { display: false }, ticks: { autoSkip: false, color: COLORS.ink } }
+          y: {
+            title: { display: true, text: "Place", color: COLORS.muted },
+            grid: { display: false },
+            ticks: { autoSkip: false, color: COLORS.ink }
+          }
         }
       }
     });
