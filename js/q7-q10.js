@@ -1,5 +1,5 @@
 /* Q7 to Q10. These answers depend on settings a visitor chooses, so they are
-   computed here, in the browser, from data/college_town_home_sales.csv.
+   computed here, in the browser, from the sales rows loaded by js/data.js.
    Every control change recomputes the answer, the chart and the table. */
 (function () {
   "use strict";
@@ -12,8 +12,6 @@
     ink: "#1d2433"
   };
 
-  var PRICE_MIN = 10000;
-  var PRICE_MAX = 5000000;
   var DAY_MS = 86400000;
   var MONTHS = ["January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December"];
@@ -22,14 +20,15 @@
   var records = [];
   var cities = [];
   var campuses = [];
-  var years = [];
+  var PRICE_MIN;
+  var PRICE_MAX;
+  var isValidPrice;
 
   // ---- formatting and statistics -----------------------------------------
 
   function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
   function count(n) { return Math.round(n).toLocaleString("en-US"); }
   function oneDecimal(n) { return n.toFixed(1); }
-  function percent(n) { return n.toFixed(1) + "%"; }
   function days(n) { return oneDecimal(n) + (Math.round(n) === 1 ? " day" : " days"); }
   function miles(n) { return oneDecimal(n) + " miles"; }
 
@@ -37,12 +36,6 @@
     var sorted = values.slice().sort(function (a, b) { return a - b; });
     var mid = Math.floor(sorted.length / 2);
     return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-  }
-
-  function missingNote(n) {
-    if (n === 0) return "";
-    return " " + (n === 1 ? "One city has" : count(n) + " cities have") +
-      " no matching sales and " + (n === 1 ? "is" : "are") + " left out of the chart.";
   }
 
   function joinNames(items) {
@@ -59,78 +52,11 @@
     if (el) el.textContent = text;
   }
 
-  // ---- loading and parsing -----------------------------------------------
-
-  // A small CSV parser that handles quoted fields, such as
-  // "University of California, Davis".
-  function parseCsv(text) {
-    var rows = [];
-    var row = [];
-    var field = "";
-    var inQuotes = false;
-    var i = 0;
-    while (i < text.length) {
-      var c = text.charAt(i);
-      if (inQuotes) {
-        if (c === '"') {
-          if (text.charAt(i + 1) === '"') { field += '"'; i += 2; continue; }
-          inQuotes = false;
-          i += 1;
-          continue;
-        }
-        field += c;
-        i += 1;
-        continue;
-      }
-      if (c === '"') { inQuotes = true; i += 1; continue; }
-      if (c === ",") { row.push(field); field = ""; i += 1; continue; }
-      if (c === "\r") { i += 1; continue; }
-      if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; i += 1; continue; }
-      field += c;
-      i += 1;
-    }
-    if (field !== "" || row.length) { row.push(field); rows.push(row); }
-    return rows;
+  function missingNote(n) {
+    if (n === 0) return "";
+    return " " + (n === 1 ? "One city has" : count(n) + " cities have") +
+      " no matching sales and " + (n === 1 ? "is" : "are") + " left out of the chart.";
   }
-
-  function parseDay(text) {
-    if (!text) return null;
-    var t = Date.parse(text + "T00:00:00Z");
-    return isNaN(t) ? null : t;
-  }
-
-  function toRecords(table) {
-    var head = table[0];
-    var col = {};
-    head.forEach(function (name, i) { col[name] = i; });
-    var out = [];
-    for (var r = 1; r < table.length; r++) {
-      var row = table[r];
-      if (row.length < head.length) continue;
-      var list = parseDay(row[col.list_date]);
-      var contract = parseDay(row[col.contract_date]);
-      var sale = parseDay(row[col.sale_date]);
-      out.push({
-        city: row[col.city] + ", " + row[col.state],
-        price: Number(row[col.sale_price]),
-        beds: row[col.beds] === "" ? NaN : Number(row[col.beds]),
-        campus: row[col.university],
-        miles: row[col.miles_to_campus] === "" ? NaN : Number(row[col.miles_to_campus]),
-        days: list !== null && contract !== null ? Math.round((contract - list) / DAY_MS) : NaN,
-        saleYear: sale !== null ? new Date(sale).getUTCFullYear() : null,
-        saleMonth: sale !== null ? new Date(sale).getUTCMonth() : null
-      });
-    }
-    return out;
-  }
-
-  function uniqueSorted(values) {
-    var seen = {};
-    values.forEach(function (v) { if (v !== null && v !== "") seen[v] = true; });
-    return Object.keys(seen).sort();
-  }
-
-  function isValidPrice(r) { return r.price >= PRICE_MIN && r.price <= PRICE_MAX; }
 
   // ---- charts and tables -------------------------------------------------
 
@@ -161,7 +87,7 @@
         },
         scales: {
           x: {
-            title: { display: true, text: horizontal ? axisTitle : "", color: COLORS.muted },
+            title: { display: horizontal, text: horizontal ? axisTitle : "", color: COLORS.muted },
             ticks: { autoSkip: false, color: COLORS.ink, callback: function (v) {
               return horizontal ? axisFormat(v) : this.getLabelForValue(v);
             } },
@@ -182,6 +108,7 @@
   function buildTable(containerId, headers, rows) {
     var container = document.getElementById(containerId);
     container.innerHTML = "";
+    if (!headers.length) return;
     var table = document.createElement("table");
     var head = document.createElement("thead");
     var headRow = document.createElement("tr");
@@ -211,14 +138,14 @@
 
   function clearChart(canvasId) {
     if (charts[canvasId]) { charts[canvasId].destroy(); delete charts[canvasId]; }
-    var box = document.getElementById(canvasId).parentNode;
-    box.style.height = "0px";
-    box.style.display = "none";
+    document.getElementById(canvasId).parentNode.style.display = "none";
   }
 
   function showChart(canvasId) {
     document.getElementById(canvasId).parentNode.style.display = "";
   }
+
+  function plural(n, word) { return count(n) + " " + word + (n === 1 ? "" : "s"); }
 
   // ---- Q7: lowest median price for a bedroom count ------------------------
 
@@ -280,14 +207,14 @@
   function answerQ8() {
     var minInput = document.getElementById("q8-min");
     var maxInput = document.getElementById("q8-max");
-    var lo = Math.max(Number(minInput.value) || 0, PRICE_MIN);
-    var hi = Math.min(Number(maxInput.value) || 0, PRICE_MAX);
     if (minInput.value === "" || maxInput.value === "") {
       setText('[data-answer="Q8"]', "Enter a minimum and a maximum price.");
       clearChart("q8-chart");
       buildTable("q8-table", [], []);
       return;
     }
+    var lo = Math.max(Number(minInput.value), PRICE_MIN);
+    var hi = Math.min(Number(maxInput.value), PRICE_MAX);
     if (lo > hi) {
       setText('[data-answer="Q8"]', "The range has no valid prices. Use a minimum no higher than the maximum, and a maximum of at least $10,000.");
       clearChart("q8-chart");
@@ -408,10 +335,9 @@
       return;
     }
     var distances = matching.map(function (r) { return r.miles; });
-    var text = count(matching.length) + " sales in " + campus + " are at or below " + money(budget) +
-      " and have at least " + count(minBeds) + (minBeds === 1 ? " bedroom" : " bedrooms") +
-      ". Their median distance to campus is " + miles(median(distances)) + ".";
-    setText('[data-answer="Q10"]', text);
+    setText('[data-answer="Q10"]', count(matching.length) + " sales in " + campus + " are at or below " +
+      money(budget) + " and have at least " + count(minBeds) + (minBeds === 1 ? " bedroom" : " bedrooms") +
+      ". Their median distance to campus is " + miles(median(distances)) + ".");
 
     var bins = [];
     for (var b = 0; b < 16; b++) bins.push(0);
@@ -446,9 +372,8 @@
   }
 
   function setControlsEnabled(enabled) {
-    document.querySelectorAll(".controls input, .controls select").forEach(function (el) {
-      el.disabled = !enabled;
-    });
+    document.querySelectorAll("#q7 .controls input, #q8 .controls input, #q9 .controls select, #q10 .controls select, #q10 .controls input")
+      .forEach(function (el) { el.disabled = !enabled; });
   }
 
   function wire() {
@@ -462,21 +387,16 @@
     document.getElementById("q10-beds").addEventListener("input", answerQ10);
   }
 
-  function rulesAndLoading(message) {
-    ["Q7", "Q8", "Q9", "Q10"].forEach(function (key) {
-      setText('[data-answer="' + key + '"]', message);
-    });
-  }
-
-  function start(text) {
-    var table = parseCsv(text);
-    records = toRecords(table);
-    cities = uniqueSorted(records.map(function (r) { return r.city; }));
-    campuses = uniqueSorted(records.map(function (r) { return r.campus; }));
-    years = uniqueSorted(records.map(function (r) { return r.saleYear; })).map(Number);
+  function start(data) {
+    records = data.records;
+    cities = data.cities;
+    campuses = data.campuses;
+    PRICE_MIN = window.SalesData.PRICE_MIN;
+    PRICE_MAX = window.SalesData.PRICE_MAX;
+    isValidPrice = window.SalesData.isValidPrice;
 
     fillSelect("q9-city", cities, "Gainesville, FL");
-    fillSelect("q9-year", years, 2025);
+    fillSelect("q9-year", data.years, 2025);
     fillSelect("q10-campus", campuses, campuses[0]);
 
     setControlsEnabled(true);
@@ -488,16 +408,15 @@
   }
 
   function fail(error) {
-    rulesAndLoading("The sales data could not be loaded (" + error.message + "). Reload the page to try again.");
+    ["Q7", "Q8", "Q9", "Q10"].forEach(function (key) {
+      setText('[data-answer="' + key + '"]',
+        "The sales data could not be loaded (" + error.message + "). Reload the page to try again.");
+    });
   }
 
   setControlsEnabled(false);
-  rulesAndLoading("Loading the sales data…");
-  fetch("data/college_town_home_sales.csv")
-    .then(function (response) {
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.text();
-    })
-    .then(start)
-    .catch(fail);
+  ["Q7", "Q8", "Q9", "Q10"].forEach(function (key) {
+    setText('[data-answer="' + key + '"]', "Loading the sales data…");
+  });
+  window.SalesData.ready.then(start).catch(fail);
 })();

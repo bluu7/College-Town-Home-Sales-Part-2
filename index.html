@@ -7,8 +7,10 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/site.css">
   <script src="js/vendor/chart.umd.js"></script>
+  <script src="js/data.js" defer></script>
   <script src="js/site.js" defer></script>
   <script src="js/q7-q10.js" defer></script>
+  <script src="js/explore.js" defer></script>
 </head>
 <body>
   <header class="intro">
@@ -128,6 +130,75 @@
       <div class="chart" data-rows="16">
         <canvas id="q10-chart" role="img" aria-label="Column chart of how far the matching sales are from campus, in one-mile bands."></canvas>
       </div>
+    </section>
+
+    <section class="question" id="explore" aria-labelledby="explore-title">
+      <h2 id="explore-title">Explore the sales</h2>
+      <p class="rule">Rule: these filters change the numbers in this section only. Q1 to Q6 always use all rows, and Q7 to Q10 have their own settings. Sales outside $10,000 to $5,000,000 are never counted, and the price boxes can only narrow that range.</p>
+      <div class="controls filters">
+        <label>Campus area <select id="ex-campus" disabled><option value="">All campus areas</option></select></label>
+        <label>City <select id="ex-city" disabled><option value="">All cities</option></select></label>
+        <label>Sale year <select id="ex-year" disabled><option value="">All years</option></select></label>
+        <label>Bedrooms <select id="ex-beds" disabled>
+          <option value="">Any</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5+">5 or more</option>
+        </select></label>
+        <label>Minimum price <input type="number" id="ex-min" min="0" step="1000" placeholder="$10,000" disabled></label>
+        <label>Maximum price <input type="number" id="ex-max" min="0" step="1000" placeholder="$5,000,000" disabled></label>
+      </div>
+      <p class="answer" id="ex-summary" aria-live="polite">Loading the sales data…</p>
+      <div class="key-numbers">
+        <div class="stat">
+          <span class="stat-label">Sales</span>
+          <span class="stat-value" id="ex-sales">–</span>
+          <span class="stat-note" id="ex-sales-note"></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Median sale price</span>
+          <span class="stat-value" id="ex-price">–</span>
+          <span class="stat-note" id="ex-price-note"></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Median days on market</span>
+          <span class="stat-value" id="ex-days">–</span>
+          <span class="stat-note" id="ex-days-note"></span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Median miles to campus</span>
+          <span class="stat-value" id="ex-miles">–</span>
+          <span class="stat-note" id="ex-miles-note"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="question" id="methods" aria-labelledby="methods-title">
+      <h2 id="methods-title">Data and methods</h2>
+      <p class="rule">The counts on this page are computed from the data by <code>scripts/compute_site_numbers.py</code> and by the page itself.</p>
+
+      <h3>Source</h3>
+      <p>College-town home sales dataset, version 1.0 (2026). University of Illinois-Deloitte Foundation Center for Business Emerging Technologies. Data collected March 2026. The file has <span data-count="total_rows"></span> sales. Values are as reported by the collection source and were not checked against county records.</p>
+
+      <h3>Rules used</h3>
+      <ul>
+        <li><strong>Price rule.</strong> A sale is valid when its price is from $10,000 to $5,000,000, inclusive. <span data-count="below_min_price"></span> sales are below $10,000 and <span data-count="above_max_price"></span> are above $5,000,000. Price-based answers leave these out. Q2 and Q9 use all rows, as those questions ask.</li>
+        <li><strong>Median.</strong> Medians are used unless a question asks for a mean. With an even number of sales, the median is the average of the two middle values.</li>
+        <li><strong>City and campus area.</strong> A city is named with its state, such as "Champaign, IL". The campus area is the <code>university</code> column, which has <span data-count="campus_areas"></span> values. The data has <span data-count="cities"></span> cities.</li>
+        <li><strong>Days on market.</strong> Contract date minus list date, in days, for the <span data-count="days_on_market_rows"></span> sales that have both dates. A blank date is never treated as zero.</li>
+        <li><strong>Missing values.</strong> <span data-count="missing_list_date"></span> sales have no list date, <span data-count="missing_contract_date"></span> have no contract date, and <span data-count="missing_sale_date"></span> have no sale date. A sale with a missing date is left out only of the answers that need that date.</li>
+        <li><strong>Street addresses.</strong> Rows are never removed because two sales share a street address. <code>listing_id</code> is the key.</li>
+        <li><strong>Ties.</strong> When two or more cities or campus areas tie, every one of them is reported.</li>
+        <li><strong>Distance.</strong> Miles to campus are straight-line distances, as recorded in the data.</li>
+      </ul>
+
+      <h3>Charts</h3>
+      <p>Q1 to Q10 use four chart types: horizontal bars (Q1, Q4 to Q8), a scatter plot (Q2), a slope chart (Q3), and columns (Q9 and Q10).</p>
+
+      <h3>Known data problems</h3>
+      <p>The data description sheet, <code>docs/data_description_sheet.md</code>, lists the problems in this data, including impossible prices, a street address shared by many sales, and a property-type column that is unreliable.</p>
     </section>
   </main>
 

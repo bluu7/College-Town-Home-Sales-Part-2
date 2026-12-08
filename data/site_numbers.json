@@ -7,6 +7,18 @@
   },
   "total_rows": 35442,
   "valid_price_rows": 35371,
+  "methods": {
+    "total_rows": 35442,
+    "below_min_price": 40,
+    "above_max_price": 31,
+    "valid_price_rows": 35371,
+    "days_on_market_rows": 28042,
+    "missing_list_date": 6180,
+    "missing_contract_date": 6528,
+    "missing_sale_date": 6,
+    "cities": 18,
+    "campus_areas": 11
+  },
   "Q1": {
     "rule": "valid price rows only",
     "highest_median_cities": [

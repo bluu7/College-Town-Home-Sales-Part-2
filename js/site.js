@@ -503,6 +503,11 @@
     drawQ5(d.Q5);
     drawQ6(d.Q6);
 
+    // Counts in the Data and methods section come from the same file.
+    document.querySelectorAll("[data-count]").forEach(function (el) {
+      el.textContent = count(d.methods[el.getAttribute("data-count")]);
+    });
+
     document.getElementById("status").hidden = true;
   }
 

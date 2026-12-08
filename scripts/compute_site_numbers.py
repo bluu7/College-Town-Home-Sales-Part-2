@@ -218,6 +218,24 @@ def q6_tax_share_by_campus(df: pd.DataFrame) -> dict:
     }
 
 
+def methods_counts(df: pd.DataFrame) -> dict:
+    """Counts shown in the Data and methods section."""
+    price = df["sale_price"]
+    has_both = df["list_date"].notna() & df["contract_date"].notna()
+    return {
+        "total_rows": int(len(df)),
+        "below_min_price": int((price < PRICE_MIN).sum()),
+        "above_max_price": int((price > PRICE_MAX).sum()),
+        "valid_price_rows": int(df["valid_price"].sum()),
+        "days_on_market_rows": int(has_both.sum()),
+        "missing_list_date": int(df["list_date"].isna().sum()),
+        "missing_contract_date": int(df["contract_date"].isna().sum()),
+        "missing_sale_date": int(df["sale_date"].isna().sum()),
+        "cities": int(df["city"].nunique()),
+        "campus_areas": int(df["university"].nunique()),
+    }
+
+
 def main() -> None:
     df = load()
     result = {
@@ -225,6 +243,7 @@ def main() -> None:
         "price_rule": {"min": PRICE_MIN, "max": PRICE_MAX, "inclusive": True},
         "total_rows": int(len(df)),
         "valid_price_rows": int(df["valid_price"].sum()),
+        "methods": methods_counts(df),
         "Q1": q1_median_price_by_city(df),
         "Q2": q2_mean_above_median_by_city(df),
         "Q3": q3_rank_changes(df),
