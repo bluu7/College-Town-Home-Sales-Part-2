@@ -166,6 +166,124 @@ code {
   color: var(--muted);
 }
 
+.filters-more {
+  align-items: flex-start;
+}
+
+.range-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1 1 22rem;
+}
+
+.range-title {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.range-inputs,
+.range-sliders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.range-inputs label,
+.slider-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.range-inputs input {
+  width: 9rem;
+}
+
+.slider-label {
+  flex: 1 1 10rem;
+}
+
+.slider-label input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.table-title {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.sort-button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.sort-button:hover {
+  color: var(--ink);
+}
+
+.sort-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* Sort direction is shown with drawn triangles, not text arrows. */
+.sort-icon {
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.9rem;
+  position: relative;
+}
+
+.sort-icon::before,
+.sort-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  border-left: 0.3rem solid transparent;
+  border-right: 0.3rem solid transparent;
+  opacity: 0.35;
+}
+
+.sort-icon::before {
+  top: 0;
+  border-bottom: 0.4rem solid currentColor;
+}
+
+.sort-icon::after {
+  bottom: 0;
+  border-top: 0.4rem solid currentColor;
+}
+
+th[aria-sort="ascending"] .sort-icon::before,
+th[aria-sort="descending"] .sort-icon::after {
+  opacity: 1;
+  color: var(--accent);
+}
+
+th[aria-sort="ascending"] .sort-button,
+th[aria-sort="descending"] .sort-button {
+  color: var(--ink);
+}
+
 #methods ul {
   padding-left: 1.25rem;
 }

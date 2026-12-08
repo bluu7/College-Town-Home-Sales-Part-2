@@ -45,6 +45,13 @@
     return isNaN(t) ? null : t;
   }
 
+  // 1 = yes, 0 = no, NaN = blank (unknown).
+  function flag(text) {
+    if (text === "1") return 1;
+    if (text === "0") return 0;
+    return NaN;
+  }
+
   function toRecords(table) {
     var head = table[0];
     var col = {};
@@ -56,6 +63,7 @@
       var list = parseDay(row[col.list_date]);
       var contract = parseDay(row[col.contract_date]);
       var sale = parseDay(row[col.sale_date]);
+      var sqft = row[col.living_area_sqft] === "" ? NaN : Number(row[col.living_area_sqft]);
       out.push({
         city: row[col.city] + ", " + row[col.state],
         price: Number(row[col.sale_price]),
@@ -63,6 +71,11 @@
         campus: row[col.university],
         miles: row[col.miles_to_campus] === "" ? NaN : Number(row[col.miles_to_campus]),
         days: list !== null && contract !== null ? Math.round((contract - list) / DAY_MS) : NaN,
+        // The data sheet says a living area of 0 is impossible, so it counts as missing.
+        sqft: sqft > 0 ? sqft : NaN,
+        garage: flag(row[col.has_garage]),
+        basement: flag(row[col.has_basement]),
+        fireplace: flag(row[col.has_fireplace]),
         saleYear: sale !== null ? new Date(sale).getUTCFullYear() : null,
         saleMonth: sale !== null ? new Date(sale).getUTCMonth() : null
       });

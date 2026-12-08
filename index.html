@@ -150,6 +150,34 @@
         <label>Minimum price <input type="number" id="ex-min" min="0" step="1000" placeholder="$10,000" disabled></label>
         <label>Maximum price <input type="number" id="ex-max" min="0" step="1000" placeholder="$5,000,000" disabled></label>
       </div>
+
+      <div class="controls filters-more">
+        <div class="range-filter">
+          <span class="range-title" id="ex-sqft-title">Living area (square feet)</span>
+          <div class="range-inputs">
+            <label>Minimum <input type="number" id="ex-sqft-min" min="0" step="50" placeholder="Any" disabled></label>
+            <label>Maximum <input type="number" id="ex-sqft-max" min="0" step="50" placeholder="Any" disabled></label>
+          </div>
+          <div class="range-sliders" role="group" aria-labelledby="ex-sqft-title">
+            <label class="slider-label">Minimum
+              <input type="range" id="ex-sqft-lo" min="0" max="6000" step="50" value="0" disabled>
+            </label>
+            <label class="slider-label">Maximum
+              <input type="range" id="ex-sqft-hi" min="0" max="6000" step="50" value="6000" disabled>
+            </label>
+          </div>
+          <p class="hint">Blank, or the end of a slider, means no limit. Homes with no living area on record are left out of this filter.</p>
+        </div>
+        <label>Garage <select id="ex-garage" disabled>
+          <option value="">Any</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option>
+        </select></label>
+        <label>Basement <select id="ex-basement" disabled>
+          <option value="">Any</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option>
+        </select></label>
+        <label>Fireplace <select id="ex-fireplace" disabled>
+          <option value="">Any</option><option value="yes">Yes</option><option value="no">No</option><option value="unknown">Unknown</option>
+        </select></label>
+      </div>
       <p class="answer" id="ex-summary" aria-live="polite">Loading the sales data…</p>
       <div class="key-numbers">
         <div class="stat">
@@ -173,6 +201,10 @@
           <span class="stat-note" id="ex-miles-note"></span>
         </div>
       </div>
+
+      <h3 class="table-title">Results by city</h3>
+      <p class="hint">Select a column heading to sort the table. Select it again to reverse the order.</p>
+      <div class="table-wrap" id="ex-table"></div>
     </section>
 
     <section class="question" id="methods" aria-labelledby="methods-title">
