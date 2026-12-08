@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/site.css">
   <script src="js/vendor/chart.umd.js"></script>
   <script src="js/site.js" defer></script>
+  <script src="js/q7-q10.js" defer></script>
 </head>
 <body>
   <header class="intro">
@@ -71,6 +72,61 @@
       <p class="answer" data-answer="Q6"></p>
       <div class="chart" data-rows="11">
         <canvas id="q6-chart" role="img" aria-label="Bar chart of annual property tax as a percent of sale price for each campus area."></canvas>
+      </div>
+    </section>
+
+    <section class="question" id="q7" aria-labelledby="q7-title">
+      <h2 id="q7-title">Q7. For a chosen number of bedrooms, which city has the lowest median sale price?</h2>
+      <p class="rule" data-rule="Q7">Rule: valid-price sales (from $10,000 to $5,000,000) with exactly the chosen number of bedrooms. Median by city.</p>
+      <div class="controls">
+        <label>Bedrooms <input type="number" id="q7-beds" min="0" max="20" step="1" value="3"></label>
+      </div>
+      <p class="answer" data-answer="Q7" aria-live="polite"></p>
+      <div class="chart" data-rows="18">
+        <canvas id="q7-chart" role="img" aria-label="Bar chart of the median sale price in each city for the chosen number of bedrooms, lowest first."></canvas>
+      </div>
+      <div class="table-wrap" id="q7-table"></div>
+    </section>
+
+    <section class="question" id="q8" aria-labelledby="q8-title">
+      <h2 id="q8-title">Q8. For a chosen price range, which city has the shortest median days on market?</h2>
+      <p class="rule" data-rule="Q8">Rule: sales priced inside the range you set, and never outside $10,000 to $5,000,000. Days on market is the contract date minus the list date, using rows with both dates.</p>
+      <div class="controls">
+        <label>Minimum price <input type="number" id="q8-min" min="0" step="1000" value="300000"></label>
+        <label>Maximum price <input type="number" id="q8-max" min="0" step="1000" value="500000"></label>
+      </div>
+      <p class="answer" data-answer="Q8" aria-live="polite"></p>
+      <div class="chart" data-rows="18">
+        <canvas id="q8-chart" role="img" aria-label="Bar chart of the median days on market in each city for the chosen price range, shortest first."></canvas>
+      </div>
+      <div class="table-wrap" id="q8-table"></div>
+    </section>
+
+    <section class="question" id="q9" aria-labelledby="q9-title">
+      <h2 id="q9-title">Q9. For a chosen city and year, how many sales were recorded in each month?</h2>
+      <p class="rule" data-rule="Q9">Rule: all rows with a sale date in the chosen year. Months come from the sale date.</p>
+      <div class="controls">
+        <label>City <select id="q9-city"></select></label>
+        <label>Year <select id="q9-year"></select></label>
+      </div>
+      <p class="answer" data-answer="Q9" aria-live="polite"></p>
+      <div class="chart" data-rows="12">
+        <canvas id="q9-chart" role="img" aria-label="Column chart of the number of sales in each month of the chosen city and year."></canvas>
+      </div>
+      <div class="table-wrap" id="q9-table"></div>
+    </section>
+
+    <section class="question" id="q10" aria-labelledby="q10-title">
+      <h2 id="q10-title">Q10. For a chosen campus area, budget and bedroom count, what is the median distance to campus?</h2>
+      <p class="rule" data-rule="Q10">Rule: valid-price sales at or below the budget (never above $5,000,000) with at least the minimum number of bedrooms. Distance is straight-line miles to campus.</p>
+      <div class="controls">
+        <label>Campus area <select id="q10-campus"></select></label>
+        <label>Maximum budget <input type="number" id="q10-budget" min="0" step="1000" value="400000"></label>
+        <label>Minimum bedrooms <input type="number" id="q10-beds" min="0" max="20" step="1" value="3"></label>
+      </div>
+      <p class="answer" data-answer="Q10" aria-live="polite"></p>
+      <div class="chart" data-rows="16">
+        <canvas id="q10-chart" role="img" aria-label="Column chart of how far the matching sales are from campus, in one-mile bands."></canvas>
       </div>
     </section>
   </main>
