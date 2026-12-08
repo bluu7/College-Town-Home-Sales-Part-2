@@ -201,6 +201,7 @@
           sort.key = column.key;
           sort.direction = column.type === "text" ? "ascending" : "descending";
         }
+        writeUrl();
         renderTable(lastRows);
       });
 
@@ -239,6 +240,20 @@
 
   // ---- updating the section ----------------------------------------------
 
+  // The sliders are left out: they always follow the number boxes.
+  var URL_IDS = ["ex-campus", "ex-city", "ex-year", "ex-beds", "ex-min", "ex-max",
+    "ex-sqft-min", "ex-sqft-max", "ex-garage", "ex-basement", "ex-fireplace"];
+
+  // Saves every setting in the page address, so the view can be shared.
+  function writeUrl() {
+    var pairs = {};
+    URL_IDS.forEach(function (id) {
+      pairs[id] = { value: document.getElementById(id).value, def: "" };
+    });
+    pairs["ex-sort"] = { value: sort.key + "-" + sort.direction, def: "sales-descending" };
+    window.Share.write(pairs);
+  }
+
   function clearNumbers() {
     ["ex-sales", "ex-price", "ex-days", "ex-miles"].forEach(function (id) { setText(id, "–"); });
     ["ex-sales-note", "ex-price-note", "ex-days-note", "ex-miles-note"].forEach(function (id) { setText(id, ""); });
@@ -247,6 +262,7 @@
   }
 
   function update() {
+    writeUrl();
     var f = readFilters();
     if (f.lo > f.hi) {
       setText("ex-summary", "The price boxes leave no valid prices. Use a minimum no higher than the maximum.");
@@ -310,6 +326,20 @@
     fillSelect("ex-campus", data.campuses);
     fillSelect("ex-city", data.cities);
     fillSelect("ex-year", data.years);
+
+    // Settings from a shared link, then the sliders follow the number boxes.
+    URL_IDS.forEach(function (id) { window.Share.restore(id); });
+    syncSliderFromNumber("lo");
+    syncSliderFromNumber("hi");
+    var sortParam = new URLSearchParams(window.location.search).get("ex-sort");
+    if (sortParam) {
+      var parts = sortParam.split("-");
+      var validKey = COLUMNS.some(function (c) { return c.key === parts[0]; });
+      if (validKey && (parts[1] === "ascending" || parts[1] === "descending")) {
+        sort.key = parts[0];
+        sort.direction = parts[1];
+      }
+    }
 
     ["ex-campus", "ex-city", "ex-year", "ex-beds", "ex-garage", "ex-basement", "ex-fireplace"]
       .forEach(function (id) { document.getElementById(id).addEventListener("change", update); });

@@ -376,15 +376,37 @@
       .forEach(function (el) { el.disabled = !enabled; });
   }
 
+  // Saves these controls in the page address, so the view can be shared.
+  // Defaults are set when the controls are first filled (see start).
+  var DEFAULTS = {};
+
+  var CONTROL_IDS = ["q7-beds", "q8-min", "q8-max", "q9-city", "q9-year",
+    "q10-campus", "q10-budget", "q10-beds"];
+
+  function persist() {
+    var pairs = {};
+    CONTROL_IDS.forEach(function (id) {
+      pairs[id] = { value: document.getElementById(id).value, def: DEFAULTS[id] };
+    });
+    window.Share.write(pairs);
+  }
+
+  function on(id, type, handler) {
+    document.getElementById(id).addEventListener(type, function () {
+      handler();
+      persist();
+    });
+  }
+
   function wire() {
-    document.getElementById("q7-beds").addEventListener("input", answerQ7);
-    document.getElementById("q8-min").addEventListener("input", answerQ8);
-    document.getElementById("q8-max").addEventListener("input", answerQ8);
-    document.getElementById("q9-city").addEventListener("change", answerQ9);
-    document.getElementById("q9-year").addEventListener("change", answerQ9);
-    document.getElementById("q10-campus").addEventListener("change", answerQ10);
-    document.getElementById("q10-budget").addEventListener("input", answerQ10);
-    document.getElementById("q10-beds").addEventListener("input", answerQ10);
+    on("q7-beds", "input", answerQ7);
+    on("q8-min", "input", answerQ8);
+    on("q8-max", "input", answerQ8);
+    on("q9-city", "change", answerQ9);
+    on("q9-year", "change", answerQ9);
+    on("q10-campus", "change", answerQ10);
+    on("q10-budget", "input", answerQ10);
+    on("q10-beds", "input", answerQ10);
   }
 
   function start(data) {
@@ -398,6 +420,18 @@
     fillSelect("q9-city", cities, "Gainesville, FL");
     fillSelect("q9-year", data.years, 2025);
     fillSelect("q10-campus", campuses, campuses[0]);
+
+    DEFAULTS = {
+      "q7-beds": "3",
+      "q8-min": "300000",
+      "q8-max": "500000",
+      "q9-city": "Gainesville, FL",
+      "q9-year": "2025",
+      "q10-campus": campuses[0],
+      "q10-budget": "400000",
+      "q10-beds": "3"
+    };
+    CONTROL_IDS.forEach(function (id) { window.Share.restore(id); });
 
     setControlsEnabled(true);
     wire();
