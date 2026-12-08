@@ -94,11 +94,25 @@
     restyleAll();
   }
 
+  // If the map cannot appear, say so where it would be, so the space is never blank.
+  function fail(message) {
+    var box = document.getElementById("ex-map");
+    box.textContent = message;
+    box.classList.add("map-error");
+    document.getElementById("ex-map-status").textContent = message;
+  }
+
   function start() {
     // Keep the dots in step with the Explore city list, whichever one changed.
     document.getElementById("ex-city").addEventListener("change", restyleAll);
     document.getElementById("ex-map-all").addEventListener("click", function () { choose(""); });
     window.Theme.onChange(function () { places.forEach(styleMarker); });
+    document.getElementById("ex-map-status").textContent = "Loading the map…";
+
+    if (!window.L) {
+      fail("The map could not load its map library. The city list above still filters the sales.");
+      return;
+    }
     window.SalesData.ready.then(function () {
       fetch("data/site_numbers.json")
         .then(function (response) {
@@ -107,9 +121,10 @@
         })
         .then(function (data) { drawMap(data.Map.rows); })
         .catch(function (error) {
-          document.getElementById("ex-map-status").textContent =
-            "The map could not be loaded (" + error.message + ").";
+          fail("The map could not be loaded (" + error.message + ").");
         });
+    }, function () {
+      fail("The map could not be loaded because the sales data did not load.");
     });
   }
 

@@ -184,6 +184,16 @@ code {
   border-radius: 8px;
 }
 
+.explore-map.map-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  color: var(--muted);
+  background: var(--surface);
+}
+
 .map-status {
   margin: 0.5rem 0 0;
   display: flex;
