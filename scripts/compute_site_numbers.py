@@ -170,7 +170,7 @@ def q5_median_days_on_market(df: pd.DataFrame) -> dict:
     slowest = grouped["median"].max()
     fastest = grouped["median"].min()
     rows = [
-        {"campus": campus, "median_days": money(r["median"]), "sales": int(r["count"])}
+        {"campus": campus, "median_days": one_decimal(r["median"]), "sales": int(r["count"])}
         for campus, r in grouped.sort_values("median", ascending=False).iterrows()
     ]
     return {

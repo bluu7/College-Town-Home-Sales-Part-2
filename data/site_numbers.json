@@ -513,57 +513,57 @@
     "rows": [
       {
         "campus": "University of Georgia",
-        "median_days": 27,
+        "median_days": 27.0,
         "sales": 2278
       },
       {
         "campus": "University of Florida",
-        "median_days": 25,
+        "median_days": 25.0,
         "sales": 4505
       },
       {
         "campus": "The University of Iowa",
-        "median_days": 24,
+        "median_days": 23.5,
         "sales": 1248
       },
       {
         "campus": "University of California, Davis",
-        "median_days": 11,
+        "median_days": 11.0,
         "sales": 792
       },
       {
         "campus": "Purdue University",
-        "median_days": 10,
+        "median_days": 10.0,
         "sales": 3896
       },
       {
         "campus": "The University of North Carolina at Chapel Hill",
-        "median_days": 10,
+        "median_days": 10.0,
         "sales": 2408
       },
       {
         "campus": "The Pennsylvania State University",
-        "median_days": 8,
+        "median_days": 8.0,
         "sales": 908
       },
       {
         "campus": "University of Illinois Urbana-Champaign",
-        "median_days": 7,
+        "median_days": 7.0,
         "sales": 2868
       },
       {
         "campus": "University of Michigan",
-        "median_days": 7,
+        "median_days": 7.0,
         "sales": 2448
       },
       {
         "campus": "University of Virginia",
-        "median_days": 7,
+        "median_days": 7.0,
         "sales": 2049
       },
       {
         "campus": "University of Wisconsin-Madison",
-        "median_days": 7,
+        "median_days": 7.0,
         "sales": 4628
       }
     ]

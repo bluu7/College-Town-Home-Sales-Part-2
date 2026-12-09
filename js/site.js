@@ -118,13 +118,13 @@
   function answerQ2(q) {
     var d = q.top_city_drivers;
     var row = find(q.rows, "city", d.city);
-    return d.city + " has the largest gap. Its mean sale price is " + money(row.mean_price) +
+    return d.city + " has the largest gap: its mean sale price is " + money(row.mean_price) +
       ", against a median of " + money(row.median_price) + ", which is " + percent(row.gap_pct) +
       " above the median. The gap comes from a few very large sales: the " + count(d.sales_at_or_above_1m) +
       " sales of $1,000,000 or more are " + percent(d.share_of_sales_at_or_above_1m_pct) +
       " of its sales but " + percent(d.share_of_dollars_from_sales_at_or_above_1m_pct) +
-      " of its total dollars. One sale is recorded at " + money(d.largest_sale) +
-      "; without that one sale, the mean would be " + money(d.mean_without_largest_sale) + ".";
+      " of its total dollars, and without its largest sale of " + money(d.largest_sale) +
+      ", the mean would be " + money(d.mean_without_largest_sale) + ".";
   }
 
   function answerQ3(q) {
@@ -162,14 +162,14 @@
     var slow = find(q.rows, "campus", q.slowest_campuses[0]);
     var fast = find(q.rows, "campus", q.fastest_campuses[0]);
     var slowText = q.slowest_campuses.length === 1
-      ? "The slowest is " + q.slowest_campuses[0] + ", with a median of " + days(slow.median_days) +
+      ? "The slowest is " + q.slowest_campuses[0] + ", with a median of " + daysOne(slow.median_days) +
         " (" + count(slow.sales) + " sales)."
-      : "The slowest are " + joinNames(q.slowest_campuses) + ", with a median of " + days(slow.median_days) + ".";
+      : "The slowest are " + joinNames(q.slowest_campuses) + ", with a median of " + daysOne(slow.median_days) + ".";
     var fastText = q.fastest_campuses.length === 1
-      ? "The fastest is " + q.fastest_campuses[0] + ", with a median of " + days(fast.median_days) +
+      ? "The fastest is " + q.fastest_campuses[0] + ", with a median of " + daysOne(fast.median_days) +
         " (" + count(fast.sales) + " sales)."
       : "The fastest are " + joinNames(q.fastest_campuses) + ", tied at a median of " +
-        days(fast.median_days) + ".";
+        daysOne(fast.median_days) + ".";
     return slowText + " " + fastText;
   }
 
@@ -411,7 +411,7 @@
             // Inset the two points, so the city names have room between
             // the rank axis and the lines.
             offset: true,
-            title: { display: true, text: "City", color: COLORS.muted },
+            title: { display: true, text: "Rows counted", color: COLORS.muted },
             grid: { display: false },
             ticks: { color: COLORS.ink, font: { weight: "600" } }
           }
@@ -469,7 +469,7 @@
       rows.map(function (r) { return includes(highlighted, r.campus) ? COLORS.accent : COLORS.neutral; }),
       function (i) {
         var r = rows[i];
-        return r.campus + ": median " + days(r.median_days) + " from " + count(r.sales) + " sales";
+        return r.campus + ": median " + daysOne(r.median_days) + " from " + count(r.sales) + " sales";
       },
       "Median days from listing to contract",
       function (v) { return count(v); },
@@ -512,10 +512,14 @@
 
   function answerP1Effect(p) {
     var worst = p.rows[0];
+    var least = p.rows[p.rows.length - 1];
     return worst.city + ": " + count(worst.no_list_date_sales) + " of its " + count(worst.sales) +
       " sales (" + percent(worst.no_list_date_share_pct) + ") have no list date. Its median from the listed homes is " +
       daysOne(worst.median_days_listed) + ". If the blanks were counted as zero, the median would drop to " +
-      daysOne(worst.median_days_if_blank_as_zero) + ", which would wrongly suggest homes there sell almost at once.";
+      daysOne(worst.median_days_if_blank_as_zero) + ", which would wrongly suggest homes there sell almost at once. " +
+      "The share is not even across cities: it runs from " + percent(least.no_list_date_share_pct) + " in " +
+      least.city + " to " + percent(worst.no_list_date_share_pct) + " in " + worst.city +
+      ", so the blanks are not spread evenly through the data.";
   }
 
   // "A, B and C" for a list of names.
