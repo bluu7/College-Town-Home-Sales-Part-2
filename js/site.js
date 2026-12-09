@@ -538,8 +538,10 @@
       ? "The slowest stays " + listNames(c.slowest_listed) + ", though its median would fall from " +
         daysOne(c.slowest_listed_days) + " to " + daysOne(c.slowest_if_zero_days) + "."
       : "The slowest would change to " + listNames(c.slowest_if_zero) + ".";
+    // Lowercase a leading "The" so the name reads correctly mid-sentence.
+    var fastestName = listNames(c.fastest_if_zero).replace(/^The /, "the ");
     return "Counting blanks as zero would change the Q5 answer for the fastest campus area. It would be " +
-      listNames(c.fastest_if_zero) + ", at " + daysOne(c.fastest_if_zero_days) + ", instead of " +
+      fastestName + ", at " + daysOne(c.fastest_if_zero_days) + ", instead of " +
       fastestText + ". " + slowestText + (same ? "" : "");
   }
 
